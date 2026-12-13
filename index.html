@@ -1,0 +1,2975 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="公民科方塊" />
+  <meta name="description" content="香港中學文憑試（DSE）公民與社會發展科互動概念連線俄羅斯方塊遊戲，支援 iPad 觸控、手勢與電腦鍵盤操作。" />
+  <title>公民科・概念連線方塊｜DSE 公民與社會發展科互動遊戲</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f1f3f6;
+      --border: #dfe3ea;
+      --text: #18202c;
+      --text-muted: #5a6578;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-fg: #ffffff;
+      --accent-blue: #0284c7;
+      --success: #15803d;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --board-bg: #eef1f6;
+      --grid-line: rgba(15, 23, 42, 0.075);
+      --ghost-fill: rgba(15, 23, 42, 0.08);
+      --ghost-stroke: rgba(15, 23, 42, 0.34);
+      --overlay-bg: rgba(244, 245, 247, 0.92);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #181f2b;
+      --surface-alt: #1f2837;
+      --border: #2c3749;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --accent-blue: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --board-bg: #111824;
+      --grid-line: rgba(255, 255, 255, 0.065);
+      --ghost-fill: rgba(255, 255, 255, 0.09);
+      --ghost-stroke: rgba(255, 255, 255, 0.38);
+      --overlay-bg: rgba(15, 20, 28, 0.92);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    button, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .app-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .select-control, .btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.08s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .badge-pill {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+
+    /* Legend Strip */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Main Grid Layout */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 245px minmax(280px, 356px) minmax(260px, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Hold */
+    .hold-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-canvas {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .hold-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hold-name {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hold-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .stat-val.sm {
+      font-size: 15px;
+    }
+
+    .mult-banner {
+      margin-top: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--warning);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Energy */
+    .energy-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 4px 0 8px;
+    }
+
+    .energy-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .energy-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .btn-full {
+      width: 100%;
+      height: 36px;
+    }
+
+    /* Center Column */
+    .center-col {
+      align-items: center;
+    }
+
+    .link-banner {
+      width: 100%;
+      max-width: 356px;
+      min-height: 54px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .banner-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .banner-title {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .board-frame {
+      position: relative;
+      width: 100%;
+      max-width: 356px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 7px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      aspect-ratio: 1 / 2;
+      border-radius: 12px;
+      touch-action: none;
+    }
+
+    /* Overlay inside Board */
+    .board-overlay {
+      position: absolute;
+      inset: 7px;
+      border-radius: 12px;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .overlay-box {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .overlay-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .overlay-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .speed-group {
+      width: 100%;
+      text-align: left;
+    }
+
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .speed-opt {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speed-opt.active {
+      border: 2px solid var(--primary);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ipad-tip-box {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .summary-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .summary-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .overlay-actions {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+    }
+
+    .overlay-actions .btn {
+      flex: 1;
+      height: 40px;
+      font-size: 13px;
+    }
+
+    /* Active Concept Card */
+    .theme-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .concept-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .concept-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .concept-short {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .concept-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .partners-box {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    .partner-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .partner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .partner-chip.on-board {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      font-weight: 800;
+    }
+
+    /* Queue & Recent */
+    .queue-list, .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .recent-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .recent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .recent-explain {
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .empty-hint {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Keyboard Legend */
+    .kbd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* iPad / Touch Controls Dock */
+    .touch-dock {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .touch-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pad-btn {
+      min-width: 58px;
+      height: 54px;
+      padding: 0 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+
+    .pad-btn small {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.78;
+      line-height: 1;
+    }
+
+    .pad-btn:active, .pad-btn.pressed {
+      transform: scale(0.94);
+      background: var(--border);
+    }
+
+    .pad-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .pad-btn.primary:active, .pad-btn.primary.pressed {
+      background: var(--primary-hover);
+    }
+
+    .pad-btn.accent {
+      background: rgba(217, 119, 6, 0.14);
+      border-color: rgba(217, 119, 6, 0.45);
+      color: var(--warning);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.16s ease-out;
+    }
+
+    .modal-card.wide {
+      max-width: 780px;
+      max-height: 88dvh;
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .quiz-opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .codex-top {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .codex-tabs {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .codex-tab {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .codex-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+    }
+
+    .codex-grid {
+      padding: 14px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .codex-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .codex-card.locked {
+      opacity: 0.68;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints for iPad Portrait, iPad Landscape & Phones */
+    @media (max-width: 1020px) {
+      .game-grid {
+        grid-template-columns: minmax(0, 356px) minmax(240px, 1fr);
+      }
+      .left-col {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        order: 3;
+      }
+      .kbd-card {
+        display: none;
+      }
+      .center-col {
+        order: 1;
+      }
+      .right-col {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+      .left-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .energy-card {
+        grid-column: 1 / -1;
+      }
+      .codex-grid {
+        grid-template-columns: 1fr;
+      }
+      .touch-dock {
+        padding: 8px;
+        gap: 6px;
+      }
+      .pad-btn {
+        min-width: 48px;
+        height: 50px;
+        padding: 0 8px;
+        font-size: 14px;
+      }
+      .touch-cluster {
+        gap: 5px;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    /* Compact iPad Landscape Height Optimization (e.g. iPad 1024x768 / 1180x820) */
+    @media (min-width: 1021px) and (max-height: 860px) {
+      body {
+        padding-top: 6px;
+        padding-bottom: 8px;
+      }
+      .app-wrap {
+        gap: 7px;
+      }
+      .topbar {
+        padding: 7px 12px;
+      }
+      .legend-bar {
+        display: none;
+      }
+      #gameCanvas {
+        max-width: 280px;
+      }
+      .board-frame, .link-banner {
+        max-width: 294px;
+      }
+      .game-grid {
+        grid-template-columns: 235px 296px minmax(260px, 1fr);
+        gap: 10px;
+      }
+      .card {
+        padding: 10px;
+      }
+      .pad-btn {
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body class="no-select">
+  <div class="app-wrap">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">公民</div>
+        <div>
+          <h1 class="brand-title">公民科・概念連線方塊</h1>
+          <p class="brand-sub">DSE 公民與社會發展科｜支援 iPad 觸控、滑動手勢與鍵盤</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="themeSelect" class="select-control" aria-label="選擇溫習主題">
+          <option value="all">全部三大主題</option>
+          <option value="t1">主題一：一國兩制下的香港</option>
+          <option value="t2">主題二：改革開放以來的國家</option>
+          <option value="t3">主題三：互聯相依的當代世界</option>
+        </select>
+
+        <button id="touchModeToggle" type="button" class="btn" title="顯示或隱藏 iPad 觸控按鍵列">觸控鍵：開</button>
+        <button id="autoQuizToggle" type="button" class="btn" title="能量滿 100 時自動彈出快問快答">問答：開</button>
+        <button id="soundToggle" type="button" class="btn" title="切換遊戲音效">音效：開</button>
+        <button id="darkModeToggle" type="button" class="btn" title="切換淺色或深色介面">淺色</button>
+
+        <button id="codexBtn" type="button" class="btn">
+          <span>概念圖譜</span>
+          <span id="codexCountBadge" class="badge-pill">0/24</span>
+        </button>
+
+        <button id="pauseBtn" type="button" class="btn btn-primary">暫停</button>
+      </div>
+    </header>
+
+    <!-- Theme Legend -->
+    <div class="legend-bar">
+      <div class="legend-items">
+        <span class="legend-item"><span class="dot" style="background:#dc2626;"></span><strong>主題一</strong>「一國兩制」下的香港</span>
+        <span class="legend-item"><span class="dot" style="background:#d97706;"></span><strong>主題二</strong> 改革開放以來的國家</span>
+        <span class="legend-item"><span class="dot" style="background:#0d9488;"></span><strong>主題三</strong> 互聯相依的當代世界</span>
+      </div>
+      <div>場上<strong style="color:var(--text);">金色閃爍方塊</strong>＝可與目前方塊直接連線！</div>
+    </div>
+
+    <!-- Main 3-Column Game Layout -->
+    <main class="game-grid">
+      <!-- Left Column -->
+      <aside class="col left-col">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">暫存方塊 (C)</span>
+            <button id="holdBtn" type="button" class="btn" style="height:26px;padding:0 8px;">交換</button>
+          </div>
+          <div class="hold-row">
+            <canvas id="holdCanvas" width="84" height="60" class="mini-canvas"></canvas>
+            <div class="hold-info">
+              <div id="holdConceptName" class="hold-name">尚未暫存</div>
+              <div id="holdConceptTheme" class="hold-sub">點交換或按 C</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stats-grid">
+            <div>
+              <div class="stat-label">目前分數</div>
+              <div id="scoreVal" class="stat-val">0</div>
+            </div>
+            <div>
+              <div class="stat-label">最高紀錄</div>
+              <div id="bestScoreVal" class="stat-val">0</div>
+            </div>
+            <div>
+              <div class="stat-label">消除行數 / 等級</div>
+              <div class="stat-val sm"><span id="linesVal">0</span> <span style="font-size:12px;color:var(--text-muted);">Lv.<span id="levelVal">1</span></span></div>
+            </div>
+            <div>
+              <div class="stat-label">概念連線</div>
+              <div id="linksVal" class="stat-val sm">0</div>
+            </div>
+          </div>
+          <div id="multiplierBanner" class="mult-banner hidden">
+            2× 雙倍分數中 (<span id="multiplierTimer">15</span>s)
+          </div>
+        </div>
+
+        <div class="card energy-card">
+          <div class="card-header" style="margin-bottom:2px;">
+            <span class="card-label">公民知識能量</span>
+            <span id="energyText" style="font-size:12px;font-family:ui-monospace,monospace;font-weight:700;">0 / 100</span>
+          </div>
+          <div class="energy-track">
+            <div id="energyBar" class="energy-fill"></div>
+          </div>
+          <p class="energy-note">透過概念連線與消行儲滿 100 能量，答對問題即可<strong>清除底部 2 行</strong>並獲 <strong>2× 計分</strong>。</p>
+          <button id="triggerQuizBtn" type="button" disabled class="btn btn-primary btn-full">能量未滿 (0%)</button>
+        </div>
+
+        <div class="card kbd-card">
+          <div class="card-label" style="margin-bottom:8px;">電腦鍵盤操作</div>
+          <div class="kbd-grid">
+            <div><kbd>← →</kbd> 左右移動</div>
+            <div><kbd>↑ / X</kbd> 旋轉方塊</div>
+            <div><kbd>↓</kbd> 加速下降</div>
+            <div><kbd>Space</kbd> 瞬間落下</div>
+            <div><kbd>C</kbd> 暫存方塊</div>
+            <div><kbd>P</kbd> 暫停遊戲</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Banner + Board -->
+      <section class="col center-col">
+        <div class="link-banner">
+          <span id="linkBannerIcon" class="banner-badge">連</span>
+          <div class="banner-text">
+            <div id="linkBannerTitle" class="banner-title">準備開始概念連線</div>
+            <div id="linkBannerDesc" class="banner-desc">將相關公民科概念方塊拼合相鄰，即刻觸發連線加分！</div>
+          </div>
+        </div>
+
+        <div class="board-frame">
+          <canvas id="gameCanvas" width="340" height="680"></canvas>
+
+          <div id="boardOverlay" class="board-overlay">
+            <!-- Start Screen -->
+            <div id="overlayStartContent" class="overlay-box">
+              <div class="overlay-logo">公民</div>
+              <div>
+                <h2 class="overlay-title">公民科・概念連線方塊</h2>
+                <p class="overlay-desc" style="margin-top:4px;">
+                  拼合相鄰配對概念或完成同主題消行，解鎖 24 組 DSE 公民科知識連線！
+                </p>
+              </div>
+
+              <div class="speed-group">
+                <span class="card-label">選擇下降速度</span>
+                <div class="speed-grid">
+                  <button type="button" data-speed="easy" class="speed-opt">輕鬆溫習</button>
+                  <button type="button" data-speed="normal" class="speed-opt active">標準挑戰</button>
+                  <button type="button" data-speed="fast" class="speed-opt">DSE 極速</button>
+                </div>
+              </div>
+
+              <div class="ipad-tip-box">
+                <strong>iPad 觸控玩法：</strong>可用下方雙手拇指按鍵（支援長按連移），或直接在遊戲畫面<strong>輕點旋轉、左右滑動移動、向下快滑直落</strong>。
+              </div>
+
+              <button id="startGameBtn" type="button" class="btn btn-primary btn-full" style="height:44px;font-size:15px;">
+                開始遊戲
+              </button>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="overlayPauseContent" class="overlay-box hidden">
+              <h2 class="overlay-title">遊戲已暫停</h2>
+              <p class="overlay-desc">可先細閱右側概念定義，或點選上方「概念圖譜」溫習連線解析。</p>
+              <button id="resumeGameBtn" type="button" class="btn btn-primary btn-full" style="height:42px;font-size:14px;">繼續遊戲</button>
+              <button id="restartFromPauseBtn" type="button" class="btn btn-full" style="height:38px;">重新開始</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="overlayGameOverContent" class="overlay-box hidden">
+              <h2 class="overlay-title">本局溫習結算</h2>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="stat-label">最終分數</div>
+                  <div id="finalScore" class="stat-val sm">0</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="stat-label">概念連線</div>
+                  <div id="finalLinks" class="stat-val sm">0</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="stat-label">圖譜進度</div>
+                  <div id="finalCodex" class="stat-val sm">0 / 24</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="stat-label">問答表現</div>
+                  <div id="finalQuiz" class="stat-val sm">0 / 0</div>
+                </div>
+              </div>
+              <div class="overlay-actions">
+                <button id="openCodexGameOverBtn" type="button" class="btn">檢視圖譜</button>
+                <button id="playAgainBtn" type="button" class="btn btn-primary">再玩一局</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Active Concept, Queue, Recent Links -->
+      <aside class="col right-col">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">目前落下方塊概念</span>
+            <span id="activeThemeBadge" class="theme-pill" style="background:#dc2626;">主題一</span>
+          </div>
+          <div class="concept-heading">
+            <h3 id="activeConceptTitle" class="concept-title">《憲法》</h3>
+            <span id="activeConceptShort" class="concept-short">憲法</span>
+          </div>
+          <p id="activeConceptDesc" class="concept-desc">
+            國家根本大法，是設立香港特別行政區及制定《基本法》的憲制依據。
+          </p>
+          <div class="partners-box">
+            <div class="card-label">可連線概念（場上已有會亮金色）</div>
+            <div id="activePartnersList" class="partner-chips"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">下三個概念方塊</span>
+          </div>
+          <div id="nextQueueContainer" class="queue-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">本局概念連線紀錄</span>
+            <button id="viewAllLinksBtn" type="button" class="btn" style="height:26px;padding:0 8px;">全部圖譜 →</button>
+          </div>
+          <div id="recentLinksList" class="recent-list">
+            <div class="empty-hint">尚未觸發概念連線，試著把相關概念拼在一起！</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Dedicated iPad Split-Thumb Control Dock -->
+    <section id="touchDock" class="touch-dock" aria-label="iPad 觸控操作列">
+      <div class="touch-cluster">
+        <button type="button" class="pad-btn" data-repeat="left" aria-label="向左移動">
+          <span>◀</span><small>左移</small>
+        </button>
+        <button type="button" class="pad-btn" data-repeat="down" aria-label="加速下降">
+          <span>▼</span><small>下降</small>
+        </button>
+        <button type="button" class="pad-btn" data-repeat="right" aria-label="向右移動">
+          <span>▶</span><small>右移</small>
+        </button>
+      </div>
+      <div class="touch-cluster">
+        <button type="button" class="pad-btn accent" data-tap="hold" aria-label="暫存方塊">
+          <span>⇄</span><small>暫存</small>
+        </button>
+        <button type="button" class="pad-btn" data-tap="rotate" aria-label="旋轉方塊">
+          <span>↻</span><small>旋轉</small>
+        </button>
+        <button type="button" class="pad-btn primary" data-tap="hardDrop" aria-label="瞬間落下">
+          <span>⤓</span><small>直落</small>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- CSD Quiz Modal -->
+  <div id="quizModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="theme-pill" style="background:var(--primary);">公民科快問快答</span>
+          <span id="quizThemeTag" style="font-size:12px;font-weight:700;">主題一</span>
+        </div>
+        <span style="font-size:12px;color:var(--text-muted);">答對消底部 2 行 ＋ 2× 分</span>
+      </div>
+
+      <h3 id="quizQuestion" class="quiz-q"></h3>
+      <div id="quizOptions" class="quiz-options"></div>
+      <div id="quizFeedback" class="quiz-feedback hidden"></div>
+
+      <div style="display:flex;justify-content:flex-end;">
+        <button id="quizContinueBtn" type="button" class="btn btn-primary hidden" style="height:40px;padding:0 18px;font-size:13px;">返回遊戲</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Concept Link Codex Modal -->
+  <div id="codexModal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="codex-top">
+        <div>
+          <h3 style="margin:0;font-size:16px;font-weight:800;">公民與社會發展科・概念連線圖譜</h3>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">收錄三大主題共 24 組核心概念配對，進度會自動儲存於裝置</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label class="btn" style="font-weight:600;">
+            <input id="studyModeCheckbox" type="checkbox" style="margin:0;" />
+            <span>溫習模式（全部顯示）</span>
+          </label>
+          <button id="resetProgressBtn" type="button" class="btn" title="清除本機已解鎖圖譜與最高分">重置進度</button>
+          <button id="closeCodexBtn" type="button" class="btn btn-primary">關閉</button>
+        </div>
+      </div>
+
+      <div class="codex-tabs">
+        <button type="button" data-filter="all" class="codex-tab active">全部 (24)</button>
+        <button type="button" data-filter="unlocked" class="codex-tab">已解鎖</button>
+        <button type="button" data-filter="cross" class="codex-tab">跨主題連線 (8)</button>
+        <button type="button" data-filter="t1" class="codex-tab">主題一</button>
+        <button type="button" data-filter="t2" class="codex-tab">主題二</button>
+        <button type="button" data-filter="t3" class="codex-tab">主題三</button>
+      </div>
+
+      <div id="codexGrid" class="codex-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HK DSE 公民與社會發展科 (CSD) Curriculum Data
+    // =========================================================================
+    const THEMES = {
+      t1: { id: 't1', name: '主題一：「一國兩制」下的香港', short: '主題一', color: '#dc2626', textOnBlock: '#ffffff' },
+      t2: { id: 't2', name: '主題二：改革開放以來的國家',   short: '主題二', color: '#d97706', textOnBlock: '#ffffff' },
+      t3: { id: 't3', name: '主題三：互聯相依的當代世界',   short: '主題三', color: '#0d9488', textOnBlock: '#ffffff' }
+    };
+
+    const CONCEPTS = {
+      constitution: { id: 'constitution', theme: 't1', name: '《憲法》', short: '憲法', desc: '國家根本大法，是設立香港特別行政區及制定《基本法》的憲制依據。' },
+      basic_law:    { id: 'basic_law',    theme: 't1', name: '《基本法》', short: '基本', desc: '落實「一國兩制」方針的憲制性法律，保障香港居民基本權利與義務。' },
+      octs:         { id: 'octs',         theme: 't1', name: '一國兩制', short: '一國', desc: '「一國」是實行「兩制」的前提和基礎，香港保持原有資本主義制度和生活方式。' },
+      autonomy:     { id: 'autonomy',     theme: 't1', name: '高度自治', short: '自治', desc: '中央授權香港享有行政管理權、立法權、獨立的司法權和終審權。' },
+      nat_sec:      { id: 'nat_sec',      theme: 't1', name: '國家安全', short: '國安', desc: '貫徹總體國家安全觀與《香港國安法》，維護國家主權、安全與發展利益。' },
+      rule_of_law:  { id: 'rule_of_law',  theme: 't1', name: '法治精神', short: '法治', desc: '法律面前人人平等、依法治港與司法獨立，是香港繁榮穩定的重要基石。' },
+      multiculture: { id: 'multiculture', theme: 't1', name: '多元文化', short: '多元', desc: '香港以中華文化為主體、中外文化薈萃，定位為中外文化藝術交流中心。' },
+      patriots:     { id: 'patriots',     theme: 't1', name: '愛國者治港', short: '愛國', desc: '確保特區管治權掌握在愛國愛港者手中，實現良政善治與長治久安。' },
+
+      reform:       { id: 'reform',       theme: 't2', name: '改革開放', short: '改開', desc: '1978年啟動的經濟體制改革與對外開放政策，推動國家經濟騰飛與現代化。' },
+      nat_strength: { id: 'nat_strength', theme: 't2', name: '綜合國力', short: '國力', desc: '涵蓋經濟、科技、基建、外交與文化軟實力的國家整體實力。' },
+      poverty:      { id: 'poverty',      theme: 't2', name: '脫貧攻堅', short: '脫貧', desc: '透過精準扶貧消除絕對貧困，全面建成小康社會，促進共同富裕。' },
+      gba:          { id: 'gba',          theme: 't2', name: '粵港澳大灣區', short: '灣區', desc: '由香港、澳門及廣東九市組成的區域協同發展策略，助力香港融入國家發展大局。' },
+      innovation:   { id: 'innovation',   theme: 't2', name: '創新科技', short: '創科', desc: '國家在高鐵、航天、人工智能與通訊等領域自主創新，推動高質量發展。' },
+      bri:          { id: 'bri',          theme: 't2', name: '一帶一路', short: '帶路', desc: '秉持「共商、共建、共享」原則，促進沿線國家設施聯通與貿易暢通。' },
+      livelihood:   { id: 'livelihood',   theme: 't2', name: '人民生活', short: '民生', desc: '改革開放以來居民收入、教育水平、醫療保障與交通基建顯著提升。' },
+      chinese_cult: { id: 'chinese_cult', theme: 't2', name: '中華文化', short: '中華', desc: '傳承優秀傳統文化與非物質文化遺產，增強文化自信與民族認同感。' },
+
+      globalization:{ id: 'globalization',theme: 't3', name: '經濟全球化', short: '全球', desc: '跨國貿易、投資與供應鏈緊密相連，帶來機遇同時考驗區域經濟韌性。' },
+      sdgs:         { id: 'sdgs',         theme: 't3', name: '可持續發展', short: '永續', desc: '平衡經濟發展、社會共融與環境保育（聯合國 SDGs），兼顧當代與後代需要。' },
+      carbon:       { id: 'carbon',       theme: 't3', name: '碳中和', short: '減碳', desc: '透過節能減排與可再生能源抵銷碳排放，應對全球氣候變化挑戰。' },
+      public_health:{ id: 'public_health',theme: 't3', name: '公共衛生', short: '公衛', desc: '跨國防疫協作、疫苗研發與醫療系統建設，共同防範傳染病威脅。' },
+      cult_div:     { id: 'cult_div',     theme: 't3', name: '文化多樣性', short: '文多', desc: '尊重世界不同文明的獨特價值，在交流互鑑中促進和平與相互理解。' },
+      tech_ethics:  { id: 'tech_ethics',  theme: 't3', name: '科技倫理', short: '倫理', desc: '面對人工智能、大數據與網絡安全發展，須重視個人私隱與道德規範。' },
+      shared_future:{ id: 'shared_future',theme: 't3', name: '人類命運共同體', short: '共體', desc: '全球性挑戰無分國界，各國須透過多邊主義與合作共贏共創未來。' }
+    };
+
+    const CONCEPT_LIST = Object.values(CONCEPTS);
+
+    const CONCEPT_LINKS = [
+      { id: 'l01', a: 'constitution', b: 'basic_law', title: '憲制根基', explain: '《憲法》與《基本法》共同構成香港特區的憲制基礎；《憲法》是《基本法》的立法依據。' },
+      { id: 'l02', a: 'octs', b: 'autonomy', title: '授權與前提', explain: '「一國」是「兩制」的前提和基礎；香港的高度自治權源自中央授權，而非固有權力。' },
+      { id: 'l03', a: 'nat_sec', b: 'rule_of_law', title: '法治護國安', explain: '透過健全法律制度與執行機制落實《香港國安法》，維護國家安全與香港法治基石。' },
+      { id: 'l04', a: 'patriots', b: 'basic_law', title: '良政善治', explain: '落實「愛國者治港」原則，確保《基本法》全面準確實施，提升特區治理效能。' },
+      { id: 'l05', a: 'octs', b: 'multiculture', title: '中西薈萃', explain: '在「一國兩制」下，香港背靠祖國、聯通世界，保留多元包容與中西交融的社會特色。' },
+
+      { id: 'l06', a: 'reform', b: 'nat_strength', title: '國力騰飛', explain: '1978年改革開放釋放經濟活力，令國家躍升為世界第二大經濟體，大幅提升綜合國力。' },
+      { id: 'l07', a: 'reform', b: 'poverty', title: '共同富裕', explain: '改革開放帶動持續經濟增長，為國家打贏脫貧攻堅戰、消除絕對貧困奠定物質基礎。' },
+      { id: 'l08', a: 'gba', b: 'innovation', title: '創科引擎', explain: '粵港澳大灣區匯聚香港科研實力與內地製造轉化優勢，共建國際科技創新中心。' },
+      { id: 'l09', a: 'poverty', b: 'livelihood', title: '民生改善', explain: '精準扶貧改善偏遠地區教育、醫療與基建條件，顯著提升人民生活素質。' },
+      { id: 'l10', a: 'bri', b: 'nat_strength', title: '合作共贏', explain: '國家綜合國力提升推動「一帶一路」高質量共建，拓展國際合作與經濟新動能。' },
+      { id: 'l11', a: 'chinese_cult', b: 'nat_strength', title: '文化軟實力', explain: '弘揚中華優秀傳統文化與現代文創發展，提升國家文化軟實力與國際影響力。' },
+
+      { id: 'l12', a: 'sdgs', b: 'carbon', title: '綠色轉型', explain: '落實節能減排與碳中和目標，是應對氣候變化、實踐可持續發展（SDGs）的核心行動。' },
+      { id: 'l13', a: 'globalization', b: 'shared_future', title: '命運與共', explain: '經濟全球化令各國利益深度交融，唯有秉持人類命運共同體理念方能化解跨國危機。' },
+      { id: 'l14', a: 'public_health', b: 'shared_future', title: '全球抗疫', explain: '傳染病與公共衛生風險無分國界，有賴世界衛生組織與各國共享資訊與醫療資源。' },
+      { id: 'l15', a: 'cult_div', b: 'globalization', title: '全球與本土', explain: '全球化加速跨文化傳播，各國既吸收外來文化亦須保育本土特色，維護文化多樣性。' },
+      { id: 'l16', a: 'tech_ethics', b: 'sdgs', title: '科技向善', explain: '科技應用須符合倫理與公平原則，方能縮小數碼鴻溝並促進可持續與共融發展。' },
+
+      { id: 'l17', a: 'octs', b: 'gba', title: '制度優勢融大局', explain: '【跨主題】香港憑藉「一國兩制」的金融、法律及國際聯繫優勢，積極參與粵港澳大灣區建設。' },
+      { id: 'l18', a: 'chinese_cult', b: 'multiculture', title: '文化傳承與交流', explain: '【跨主題】香港以中華文化為根脈，同時發揮多元文化優勢，向世界講好中國與香港故事。' },
+      { id: 'l19', a: 'bri', b: 'globalization', title: '包容性互聯互通', explain: '【跨主題】「一帶一路」透過基建與貿易聯通，推動更開放、普惠與均衡的經濟全球化。' },
+      { id: 'l20', a: 'innovation', b: 'tech_ethics', title: '創新與規範並行', explain: '【跨主題】在發展人工智能與大數據等創新科技時，須同步建立私隱保障與科技倫理框架。' },
+      { id: 'l21', a: 'chinese_cult', b: 'cult_div', title: '文明交流互鑑', explain: '【跨主題】在堅定中華文化自信的同時，尊重並欣賞世界文化多樣性，實現和而不同。' },
+      { id: 'l22', a: 'livelihood', b: 'public_health', title: '健康與民生福祉', explain: '【跨主題】完善的醫療衛生體系與跨地域公衛協作，直接保障市民健康與提升生活素質。' },
+      { id: 'l23', a: 'rule_of_law', b: 'tech_ethics', title: '數碼時代的法治', explain: '【跨主題】健全法例與網絡安全法規有助應對數碼私隱外洩、假資訊與AI侵權等挑戰。' },
+      { id: 'l24', a: 'gba', b: 'carbon', title: '綠色低碳灣區', explain: '【跨主題】香港與大灣區城市合作發展綠色金融、新能源與低碳交通，助力國家實現雙碳目標。' }
+    ];
+
+    const PAIR_MAP = new Map();
+    const PARTNERS_BY_CONCEPT = new Map();
+    CONCEPT_LIST.forEach(c => PARTNERS_BY_CONCEPT.set(c.id, []));
+
+    CONCEPT_LINKS.forEach(link => {
+      link.isCross = CONCEPTS[link.a].theme !== CONCEPTS[link.b].theme;
+      PAIR_MAP.set(`${link.a}|${link.b}`, link);
+      PAIR_MAP.set(`${link.b}|${link.a}`, link);
+      PARTNERS_BY_CONCEPT.get(link.a).push({ partnerId: link.b, link });
+      PARTNERS_BY_CONCEPT.get(link.b).push({ partnerId: link.a, link });
+    });
+
+    const QUIZ_BANK = [
+      { theme: 't1', q: '根據《憲法》與《基本法》的關係，以下哪項描述最準確？', options: ['《憲法》是《基本法》的立法依據和效力來源，兩者共同構成香港的憲制基礎', '《基本法》在香港實施時效力高於國家《憲法》', '《憲法》只適用於內地，與香港特別行政區的設立無關'], ans: 0, explain: '全國人大根據《憲法》第31條設立香港特別行政區並制定《基本法》，兩者共同構成香港特區的憲制基礎。' },
+      { theme: 't1', q: '關於「一國兩制」中「一國」與「兩制」的關係，下列何者正確？', options: ['「兩制」獨立於「一國」之外，兩者互不從屬', '「一國」是實行「兩制」的前提和基礎，「兩制」從屬和派生於「一國」', '香港的高度自治權屬於固有權力，無須中央授權'], ans: 1, explain: '沒有「一國」就沒有「兩制」；香港特別行政區直轄於中央人民政府，高度自治權源自中央授權。' },
+      { theme: 't1', q: '《香港國安法》明確規定防範、制止和懲治四類危害國家安全罪行，以下哪項屬於該四類罪行之一？', options: ['商業違約糾紛', '分裂國家及顛覆國家政權', '一般交通違例事項'], ans: 1, explain: '《香港國安法》針對分裂國家、顛覆國家政權、恐怖活動及勾結外國或境外勢力危害國家安全四類罪行。' },
+      { theme: 't1', q: '在國家「十四五」規劃下，以下哪項屬於支持香港提升與建設的「八大中心」定位之一？', options: ['中外文化藝術交流中心與國際創新科技中心', '全球重工業鋼鐵製造中心', '全國最大糧食種植基地'], ans: 0, explain: '「十四五」規劃支持香港鞏固金融、航運、貿易等傳統優勢，並建設國際創科中心、中外文化藝術交流中心等定位。' },
+      { theme: 't1', q: '法治精神對香港社會的重要性主要體現在哪一方面？', options: ['只用於規範政府官員，不適用於一般市民', '保障法律面前人人平等、司法獨立與社會穩定，增強海內外投資者信心', '容許任何個人隨意凌駕於法律之上'], ans: 1, explain: '法治保障市民權利、維護社會秩序與營商環境，是香港核心競爭力的重要基石。' },
+      { theme: 't1', q: '「愛國者治港」原則的核心目標是什麼？', options: ['取消香港原有的資本主義制度', '確保特區管治權掌握在愛國愛港者手中，維護國家主權安全並實現良政善治', '禁止外資企業在香港營商'], ans: 1, explain: '「愛國者治港」是「一國兩制」方針的應有之義，確保管治者維護憲制秩序與香港長期繁榮穩定。' },
+      { theme: 't2', q: '中國於哪一年召開中共十一屆三中全會，正式開啟改革開放的歷史進程？', options: ['1949年', '1978年', '1997年'], ans: 1, explain: '1978年中共十一屆三中全會作出實行改革開放的重大決策，推動國家經濟高速發展。' },
+      { theme: 't2', q: '粵港澳大灣區建設的空間佈局通常稱為「9+2」，其組成包括什麼？', options: ['香港、澳門兩個特別行政區及廣東省九個城市', '廣東省九個城市及海南省兩個城市', '全國九個直轄市加上香港與澳門'], ans: 0, explain: '大灣區涵蓋香港、澳門，以及廣州、深圳、珠海、佛山、惠州、東莞、中山、江門、肇慶九個廣東城市。' },
+      { theme: 't2', q: '國家在「脫貧攻堅戰」中取得全面勝利，最標誌性的成就是什麼？', options: ['全面消除了區域之間的氣候差異', '歷史性地消除了絕對貧困，全面建成小康社會', '令全國所有農村人口完全停止農業生產'], ans: 1, explain: '透過精準扶貧政策，國家成功令現行標準下農村貧困人口全面脫貧，消除絕對貧困。' },
+      { theme: 't2', q: '「一帶一路」倡議一直秉持哪三項核心合作原則？', options: ['單邊主導、各自為政、零和競爭', '共商、共建、共享', '只出口商品、不投資基建、不作文化交流'], ans: 1, explain: '「一帶一路」以「共商、共建、共享」為原則，推動沿線國家五通合作與共同繁榮。' },
+      { theme: 't2', q: '香港如何在國家「雙循環」新發展格局與粵港澳大灣區中發揮獨特優勢？', options: ['完全放棄國際市場，只做本地零售', '發揮「背靠祖國、聯通世界」優勢，擔當超級聯繫人與超級增值人', '切斷與大灣區內地城市的科研及交通聯繫'], ans: 1, explain: '香港可結合專業服務、金融與基礎科研優勢，連結內地龐大市場與全球資本及創科資源。' },
+      { theme: 't2', q: '綜合國力除了包括經濟總量、科技與基建等「硬實力」外，還包括哪一項重要元素？', options: ['文化影響力、教育素質與外交形象等「軟實力」', '僅計算單一城市的土地面積', '只看單一年度的旅遊人數'], ans: 0, explain: '綜合國力由硬實力與軟實力共同構成，文化自信、國民素質與國際話語權均屬關鍵軟實力。' },
+      { theme: 't3', q: '聯合國提出的可持續發展（Sustainable Development）強調平衡哪三個維度？', options: ['經濟發展、社會共融與環境保護', '軍事擴張、資源耗盡與單邊貿易', '只追求短期GDP增長而忽略環境代價'], ans: 0, explain: '可持續發展旨在既滿足當代人需求，又不損害後代人滿足其需求的能力，須兼顧經濟、社會與環境三方面。' },
+      { theme: 't3', q: '中國為應對全球氣候變化提出的「雙碳」目標是哪兩個時間節點？', options: ['力爭2030年前實現碳達峰，2060年前實現碳中和', '力爭2025年前完全停止一切電力供應', '2080年才開始推行可再生能源'], ans: 0, explain: '國家承諾力爭於2030年前二氧化碳排放達到峰值，努力爭取2060年前實現碳中和。' },
+      { theme: 't3', q: '經濟全球化為各國帶來機遇的同時，亦可能伴隨以下哪項挑戰？', options: ['跨國供應鏈中斷時引發連鎖經濟風險，或加劇部分地區貧富懸殊', '令國際貿易和跨境資訊流通完全消失', '所有發展中國家自動獲得完全相同的科技專利'], ans: 0, explain: '全球化提高生產效率與消費選擇，但亦增加經濟相互依賴風險及分配不均問題，須加強國際協調。' },
+      { theme: 't3', q: '面對人工智能（AI）與大數據廣泛應用，以下哪項屬於「科技倫理」關注的核心議題？', options: ['個人資料私隱保障、演算法公平性及防範深偽（Deepfake）假資訊', '電腦螢幕應該擺放在書桌左邊還是右邊', '全面禁止所有互聯網及數碼科技發展'], ans: 0, explain: '科技倫理著重在鼓勵創新的同時，透過法規與道德準則防範私隱外洩、演算法歧視及網絡安全風險。' },
+      { theme: 't3', q: '為何應對傳染病大流行等公共衛生危機特別需要國際合作？', options: ['因為病毒傳播不受國界限制，須跨國共享疫情資訊、科研成果與醫療物資', '因為單一國家關閉邊境即可永遠消除全球病原體', '因為公共衛生只與發達國家有關'], ans: 0, explain: '在互聯相依的當代世界，跨境人流頻繁，唯有透過多邊衛生合作才能有效控制疫情與保障全球健康。' },
+      { theme: 't3', q: '在文化全球化趨勢下，維護「文化多樣性」的正確態度應該是怎樣的？', options: ['以單一強勢文化取代所有傳統本土文化', '尊重不同文明的獨特價值，在平等對話中交流互鑑、和而不同', '拒絕認識任何外來文化與語言'], ans: 1, explain: '文化多樣性是人類社會的寶貴財富，秉持開放包容與互相尊重才能促進多元文明共同繁榮。' }
+    ];
+
+    // =========================================================================
+    // 2. Tetromino Shapes & Constants
+    // =========================================================================
+    const COLS = 10;
+    const ROWS = 20;
+    const CELL = 34;
+
+    const SHAPES = {
+      I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+      O: [[1,1],[1,1]],
+      T: [[0,1,0],[1,1,1],[0,0,0]],
+      S: [[0,1,1],[1,1,0],[0,0,0]],
+      Z: [[1,1,0],[0,1,1],[0,0,0]],
+      J: [[1,0,0],[1,1,1],[0,0,0]],
+      L: [[0,0,1],[1,1,1],[0,0,0]]
+    };
+    const SHAPE_KEYS = Object.keys(SHAPES);
+
+    const SPEED_CONFIG = {
+      easy:   { baseDropMs: 920, minDropMs: 220, stepMs: 55 },
+      normal: { baseDropMs: 680, minDropMs: 130, stepMs: 60 },
+      fast:   { baseDropMs: 420, minDropMs: 85,  stepMs: 45 }
+    };
+
+    // =========================================================================
+    // 3. iOS-Friendly Web Audio Synthesizer
+    // =========================================================================
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.unlocked = false;
+      }
+      init() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        if (this.ctx && !this.unlocked) {
+          // iOS Safari unlock trick: silent 1-sample buffer
+          try {
+            const buf = this.ctx.createBuffer(1, 1, 22050);
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(this.ctx.destination);
+            src.start(0);
+            this.unlocked = true;
+          } catch (_) {}
+        }
+      }
+      tone(freq, duration = 0.08, type = 'triangle', gainVal = 0.08, delay = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+      move()    { this.tone(320, 0.035, 'sine', 0.04); }
+      rotate()  { this.tone(480, 0.05, 'triangle', 0.055); }
+      lock()    { this.tone(180, 0.07, 'sine', 0.07); }
+      drop()    { this.tone(140, 0.09, 'triangle', 0.08); }
+      link()    {
+        this.tone(523.25, 0.12, 'triangle', 0.09, 0);
+        this.tone(659.25, 0.14, 'triangle', 0.09, 0.07);
+        this.tone(783.99, 0.22, 'sine', 0.10, 0.14);
+      }
+      clear(n)  {
+        const notes = [440, 554.37, 659.25, 880];
+        for (let i = 0; i < Math.min(4, n + 1); i++) {
+          this.tone(notes[i], 0.16, 'triangle', 0.09, i * 0.06);
+        }
+      }
+      correct() {
+        this.tone(587.33, 0.12, 'sine', 0.1, 0);
+        this.tone(880, 0.24, 'sine', 0.11, 0.1);
+      }
+      wrong() {
+        this.tone(240, 0.14, 'sawtooth', 0.06, 0);
+        this.tone(190, 0.2, 'sawtooth', 0.06, 0.12);
+      }
+      gameOver() {
+        this.tone(330, 0.18, 'triangle', 0.09, 0);
+        this.tone(277, 0.18, 'triangle', 0.09, 0.16);
+        this.tone(220, 0.32, 'triangle', 0.09, 0.32);
+      }
+    }
+    const sfx = new SoundFX();
+
+    // =========================================================================
+    // 4. LocalStorage Persistence & Game State
+    // =========================================================================
+    const STORAGE_KEY = 'csd_tetris_progress_v1';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScore: 0, unlocked: [], darkMode: null };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: Number(parsed.bestScore) || 0,
+          unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
+          darkMode: typeof parsed.darkMode === 'boolean' ? parsed.darkMode : null
+        };
+      } catch (_) {
+        return { bestScore: 0, unlocked: [], darkMode: null };
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bestScore: state.bestScore,
+          unlocked: Array.from(state.unlockedLinks),
+          darkMode: state.darkMode
+        }));
+      } catch (_) {}
+    }
+
+    const saved = loadProgress();
+    const isLikelyTouch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    const initialDark = saved.darkMode !== null ? saved.darkMode : window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    const state = {
+      board: [],
+      status: 'idle',
+      speedMode: 'normal',
+      themeFilter: 'all',
+      autoQuiz: true,
+      showTouchDock: isLikelyTouch || window.innerWidth <= 1180,
+      darkMode: initialDark,
+
+      current: null,
+      hold: null,
+      canHold: true,
+      queue: [],
+      shapeBag: [],
+      conceptBag: [],
+
+      score: 0,
+      bestScore: saved.bestScore,
+      lines: 0,
+      level: 1,
+      linkCount: 0,
+      energy: 0,
+      multiplierUntil: 0,
+
+      unlockedLinks: new Set(saved.unlocked),
+      recentLinks: [],
+      usedQuizIndices: new Set(),
+      quizCorrect: 0,
+      quizTotal: 0,
+
+      effects: [],
+      dropAcc: 0,
+      lastTime: 0,
+      codexFilter: 'all',
+      preCodexStatus: null
+    };
+
+    // =========================================================================
+    // 5. DOM References & Setup
+    // =========================================================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const holdCanvas = document.getElementById('holdCanvas');
+    const holdCtx = holdCanvas.getContext('2d');
+
+    const el = {
+      themeSelect: document.getElementById('themeSelect'),
+      touchModeToggle: document.getElementById('touchModeToggle'),
+      autoQuizToggle: document.getElementById('autoQuizToggle'),
+      soundToggle: document.getElementById('soundToggle'),
+      darkModeToggle: document.getElementById('darkModeToggle'),
+      codexBtn: document.getElementById('codexBtn'),
+      codexCountBadge: document.getElementById('codexCountBadge'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      touchDock: document.getElementById('touchDock'),
+
+      holdBtn: document.getElementById('holdBtn'),
+      holdConceptName: document.getElementById('holdConceptName'),
+      holdConceptTheme: document.getElementById('holdConceptTheme'),
+      scoreVal: document.getElementById('scoreVal'),
+      bestScoreVal: document.getElementById('bestScoreVal'),
+      levelVal: document.getElementById('levelVal'),
+      linesVal: document.getElementById('linesVal'),
+      linksVal: document.getElementById('linksVal'),
+      multiplierBanner: document.getElementById('multiplierBanner'),
+      multiplierTimer: document.getElementById('multiplierTimer'),
+      energyText: document.getElementById('energyText'),
+      energyBar: document.getElementById('energyBar'),
+      triggerQuizBtn: document.getElementById('triggerQuizBtn'),
+
+      linkBannerIcon: document.getElementById('linkBannerIcon'),
+      linkBannerTitle: document.getElementById('linkBannerTitle'),
+      linkBannerDesc: document.getElementById('linkBannerDesc'),
+
+      boardOverlay: document.getElementById('boardOverlay'),
+      overlayStart: document.getElementById('overlayStartContent'),
+      overlayPause: document.getElementById('overlayPauseContent'),
+      overlayGameOver: document.getElementById('overlayGameOverContent'),
+      startGameBtn: document.getElementById('startGameBtn'),
+      resumeGameBtn: document.getElementById('resumeGameBtn'),
+      restartFromPauseBtn: document.getElementById('restartFromPauseBtn'),
+      playAgainBtn: document.getElementById('playAgainBtn'),
+      openCodexGameOverBtn: document.getElementById('openCodexGameOverBtn'),
+      finalScore: document.getElementById('finalScore'),
+      finalLinks: document.getElementById('finalLinks'),
+      finalCodex: document.getElementById('finalCodex'),
+      finalQuiz: document.getElementById('finalQuiz'),
+
+      activeThemeBadge: document.getElementById('activeThemeBadge'),
+      activeConceptTitle: document.getElementById('activeConceptTitle'),
+      activeConceptShort: document.getElementById('activeConceptShort'),
+      activeConceptDesc: document.getElementById('activeConceptDesc'),
+      activePartnersList: document.getElementById('activePartnersList'),
+      nextQueueContainer: document.getElementById('nextQueueContainer'),
+      recentLinksList: document.getElementById('recentLinksList'),
+      viewAllLinksBtn: document.getElementById('viewAllLinksBtn'),
+
+      quizModal: document.getElementById('quizModal'),
+      quizThemeTag: document.getElementById('quizThemeTag'),
+      quizQuestion: document.getElementById('quizQuestion'),
+      quizOptions: document.getElementById('quizOptions'),
+      quizFeedback: document.getElementById('quizFeedback'),
+      quizContinueBtn: document.getElementById('quizContinueBtn'),
+
+      codexModal: document.getElementById('codexModal'),
+      studyModeCheckbox: document.getElementById('studyModeCheckbox'),
+      resetProgressBtn: document.getElementById('resetProgressBtn'),
+      closeCodexBtn: document.getElementById('closeCodexBtn'),
+      codexGrid: document.getElementById('codexGrid')
+    };
+
+    function setupHiDPI(cvs, context, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cvs.width = logicalW * dpr;
+      cvs.height = logicalH * dpr;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    setupHiDPI(canvas, ctx, COLS * CELL, ROWS * CELL);
+    setupHiDPI(holdCanvas, holdCtx, 84, 60);
+
+    function applyThemeMode() {
+      document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+      el.darkModeToggle.textContent = state.darkMode ? '深色' : '淺色';
+    }
+
+    function applyTouchDockVisibility() {
+      el.touchDock.classList.toggle('hidden', !state.showTouchDock);
+      el.touchModeToggle.textContent = `觸控鍵：${state.showTouchDock ? '開' : '關'}`;
+    }
+
+    function getCanvasPalette() {
+      const s = getComputedStyle(document.documentElement);
+      return {
+        boardBg: s.getPropertyValue('--board-bg').trim(),
+        gridLine: s.getPropertyValue('--grid-line').trim(),
+        ghostFill: s.getPropertyValue('--ghost-fill').trim(),
+        ghostStroke: s.getPropertyValue('--ghost-stroke').trim()
+      };
+    }
+
+    // =========================================================================
+    // 6. Piece Generation & Concept Bag
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getEligibleConcepts() {
+      if (state.themeFilter === 'all') return CONCEPT_LIST;
+      return CONCEPT_LIST.filter(c => c.theme === state.themeFilter);
+    }
+
+    function getBoardConceptSet() {
+      const set = new Set();
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (state.board[r][c]) set.add(state.board[r][c].conceptId);
+        }
+      }
+      return set;
+    }
+
+    function nextShapeKey() {
+      if (state.shapeBag.length === 0) state.shapeBag = shuffle(SHAPE_KEYS);
+      return state.shapeBag.pop();
+    }
+
+    function nextConcept() {
+      const eligible = getEligibleConcepts();
+      const eligibleIds = new Set(eligible.map(c => c.id));
+      const onBoard = getBoardConceptSet();
+
+      if (onBoard.size > 0 && Math.random() < 0.45) {
+        const candidatePartners = [];
+        onBoard.forEach(cid => {
+          (PARTNERS_BY_CONCEPT.get(cid) || []).forEach(p => {
+            if (eligibleIds.has(p.partnerId)) candidatePartners.push(CONCEPTS[p.partnerId]);
+          });
+        });
+        if (candidatePartners.length > 0) {
+          return candidatePartners[Math.floor(Math.random() * candidatePartners.length)];
+        }
+      }
+
+      if (state.conceptBag.length === 0) state.conceptBag = shuffle(eligible);
+      while (state.conceptBag.length > 0) {
+        const picked = state.conceptBag.pop();
+        if (eligibleIds.has(picked.id)) return picked;
+      }
+      state.conceptBag = shuffle(eligible);
+      return state.conceptBag.pop();
+    }
+
+    function createPiece(shapeKey, concept) {
+      const matrix = SHAPES[shapeKey].map(row => row.slice());
+      return {
+        shapeKey,
+        matrix,
+        conceptId: concept.id,
+        theme: concept.theme,
+        x: Math.floor((COLS - matrix[0].length) / 2),
+        y: shapeKey === 'I' ? -1 : 0
+      };
+    }
+
+    function refillQueue() {
+      while (state.queue.length < 4) {
+        state.queue.push({ shapeKey: nextShapeKey(), concept: nextConcept() });
+      }
+    }
+
+    function spawnPiece() {
+      refillQueue();
+      const next = state.queue.shift();
+      refillQueue();
+      state.current = createPiece(next.shapeKey, next.concept);
+      state.canHold = true;
+
+      if (collides(state.current.matrix, state.current.x, state.current.y)) {
+        triggerGameOver();
+        return;
+      }
+      updateInspectorUI();
+      renderQueueUI();
+    }
+
+    // =========================================================================
+    // 7. Board Mechanics & Collision
+    // =========================================================================
+    function createEmptyBoard() {
+      return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    }
+
+    function collides(matrix, offsetX, offsetY) {
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (!matrix[r][c]) continue;
+          const nx = offsetX + c;
+          const ny = offsetY + r;
+          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+          if (ny >= 0 && state.board[ny][nx]) return true;
+        }
+      }
+      return false;
+    }
+
+    function rotateMatrix(matrix, dir) {
+      const N = matrix.length;
+      const res = Array.from({ length: N }, () => Array(N).fill(0));
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (dir > 0) res[c][N - 1 - r] = matrix[r][c];
+          else res[N - 1 - c][r] = matrix[r][c];
+        }
+      }
+      return res;
+    }
+
+    function movePiece(dx, dy) {
+      if (state.status !== 'playing' || !state.current) return false;
+      if (!collides(state.current.matrix, state.current.x + dx, state.current.y + dy)) {
+        state.current.x += dx;
+        state.current.y += dy;
+        if (dx !== 0) sfx.move();
+        return true;
+      }
+      return false;
+    }
+
+    function rotatePiece(dir = 1) {
+      if (state.status !== 'playing' || !state.current) return;
+      const rotated = rotateMatrix(state.current.matrix, dir);
+      const kicks = [0, -1, 1, -2, 2];
+      for (const kx of kicks) {
+        if (!collides(rotated, state.current.x + kx, state.current.y)) {
+          state.current.matrix = rotated;
+          state.current.x += kx;
+          sfx.rotate();
+          return;
+        }
+      }
+    }
+
+    function getGhostY() {
+      if (!state.current) return 0;
+      let gy = state.current.y;
+      while (!collides(state.current.matrix, state.current.x, gy + 1)) gy++;
+      return gy;
+    }
+
+    function hardDrop() {
+      if (state.status !== 'playing' || !state.current) return;
+      const gy = getGhostY();
+      const dist = Math.max(0, gy - state.current.y);
+      state.current.y = gy;
+      addScore(dist * 2);
+      sfx.drop();
+      lockPiece();
+    }
+
+    function holdPiece() {
+      if (state.status !== 'playing' || !state.current || !state.canHold) return;
+      const curShape = state.current.shapeKey;
+      const curConcept = CONCEPTS[state.current.conceptId];
+      if (!state.hold) {
+        state.hold = { shapeKey: curShape, concept: curConcept };
+        spawnPiece();
+      } else {
+        const swapped = state.hold;
+        state.hold = { shapeKey: curShape, concept: curConcept };
+        state.current = createPiece(swapped.shapeKey, swapped.concept);
+        updateInspectorUI();
+      }
+      state.canHold = false;
+      sfx.rotate();
+      renderHoldUI();
+    }
+
+    // =========================================================================
+    // 8. Concept Linking & Line Clearing
+    // =========================================================================
+    function isMultiplierActive() {
+      return performance.now() < state.multiplierUntil;
+    }
+
+    function addScore(basePoints) {
+      const mult = isMultiplierActive() ? 2 : 1;
+      state.score += basePoints * mult;
+      if (state.score > state.bestScore) {
+        state.bestScore = state.score;
+        saveProgress();
+      }
+    }
+
+    function addEnergy(amount) {
+      state.energy = Math.min(100, state.energy + amount);
+      updateHUD();
+    }
+
+    function setBanner(title, desc, badgeText = '連', accentColor = null) {
+      el.linkBannerTitle.textContent = title;
+      el.linkBannerDesc.textContent = desc;
+      el.linkBannerIcon.textContent = badgeText;
+      if (accentColor) {
+        el.linkBannerIcon.style.background = accentColor;
+        el.linkBannerIcon.style.color = '#ffffff';
+        el.linkBannerIcon.style.borderColor = accentColor;
+      } else {
+        el.linkBannerIcon.style.background = '';
+        el.linkBannerIcon.style.color = '';
+        el.linkBannerIcon.style.borderColor = '';
+      }
+    }
+
+    function recordLinkDiscovery(link, bonusText) {
+      const wasNew = !state.unlockedLinks.has(link.id);
+      state.unlockedLinks.add(link.id);
+      if (wasNew) saveProgress();
+      state.linkCount += 1;
+      state.recentLinks.unshift({ link, bonusText });
+      if (state.recentLinks.length > 6) state.recentLinks.pop();
+      renderRecentLinksUI();
+      el.codexCountBadge.textContent = `${state.unlockedLinks.size}/${CONCEPT_LINKS.length}`;
+    }
+
+    function lockPiece() {
+      const p = state.current;
+      const placedCells = [];
+      let outOfTop = false;
+
+      for (let r = 0; r < p.matrix.length; r++) {
+        for (let c = 0; c < p.matrix[r].length; c++) {
+          if (!p.matrix[r][c]) continue;
+          const bx = p.x + c;
+          const by = p.y + r;
+          if (by < 0) { outOfTop = true; continue; }
+          state.board[by][bx] = { conceptId: p.conceptId, theme: p.theme };
+          placedCells.push({ x: bx, y: by });
+        }
+      }
+
+      if (outOfTop) {
+        triggerGameOver();
+        return;
+      }
+
+      const dirs = [[1,0], [-1,0], [0,1], [0,-1]];
+      const placedSet = new Set(placedCells.map(cell => `${cell.x},${cell.y}`));
+      const triggeredLinks = new Map();
+
+      for (const cell of placedCells) {
+        for (const [dx, dy] of dirs) {
+          const nx = cell.x + dx;
+          const ny = cell.y + dy;
+          if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
+          if (placedSet.has(`${nx},${ny}`)) continue;
+          const neighbor = state.board[ny][nx];
+          if (!neighbor) continue;
+          const link = PAIR_MAP.get(`${p.conceptId}|${neighbor.conceptId}`);
+          if (link && !triggeredLinks.has(link.id)) {
+            triggeredLinks.set(link.id, { link, from: cell, to: { x: nx, y: ny } });
+          }
+        }
+      }
+
+      const now = performance.now();
+      if (triggeredLinks.size > 0) {
+        sfx.link();
+        let idx = 0;
+        const multiLinkBonus = triggeredLinks.size > 1 ? 100 : 0;
+        triggeredLinks.forEach(({ link, from, to }) => {
+          const pts = (link.isCross ? 220 : 150) + multiLinkBonus;
+          addScore(pts);
+          addEnergy(link.isCross ? 24 : 18);
+          recordLinkDiscovery(link, `+${pts}`);
+
+          const conceptA = CONCEPTS[link.a];
+          const conceptB = CONCEPTS[link.b];
+          setBanner(
+            `🔗 ${conceptA.name} ↔ ${conceptB.name}【${link.title}】+${pts}`,
+            link.explain,
+            link.isCross ? '跨' : '連',
+            link.isCross ? '#0284c7' : THEMES[conceptA.theme].color
+          );
+
+          state.effects.push({
+            type: 'arc',
+            x1: (from.x + 0.5) * CELL,
+            y1: (from.y + 0.5) * CELL,
+            x2: (to.x + 0.5) * CELL,
+            y2: (to.y + 0.5) * CELL,
+            color: link.isCross ? '#38bdf8' : '#fbbf24',
+            start: now,
+            duration: 900
+          });
+          state.effects.push({
+            type: 'float',
+            x: Math.min(COLS * CELL - 72, Math.max(72, ((from.x + to.x) / 2 + 0.5) * CELL)),
+            y: ((from.y + to.y) / 2) * CELL - idx * 24,
+            text: `🔗 ${link.title} +${pts}`,
+            color: link.isCross ? '#38bdf8' : '#fbbf24',
+            start: now,
+            duration: 1200
+          });
+          idx++;
+        });
+      } else {
+        sfx.lock();
+      }
+
+      const fullRows = [];
+      for (let r = 0; r < ROWS; r++) {
+        if (state.board[r].every(cell => cell !== null)) fullRows.push(r);
+      }
+
+      if (fullRows.length > 0) {
+        let themeMasteryCount = 0;
+        const rowLinksFound = new Set();
+
+        fullRows.forEach(r => {
+          const themeCounts = { t1: 0, t2: 0, t3: 0 };
+          const conceptsInRow = new Set();
+          for (let c = 0; c < COLS; c++) {
+            const cell = state.board[r][c];
+            themeCounts[cell.theme]++;
+            conceptsInRow.add(cell.conceptId);
+          }
+          if (Math.max(themeCounts.t1, themeCounts.t2, themeCounts.t3) >= 7) {
+            themeMasteryCount++;
+          }
+          const arr = Array.from(conceptsInRow);
+          for (let i = 0; i < arr.length; i++) {
+            for (let j = i + 1; j < arr.length; j++) {
+              const link = PAIR_MAP.get(`${arr[i]}|${arr[j]}`);
+              if (link && !triggeredLinks.has(link.id) && !rowLinksFound.has(link.id)) {
+                rowLinksFound.add(link.id);
+                const bonus = 200;
+                addScore(bonus);
+                addEnergy(15);
+                recordLinkDiscovery(link, `消行+${bonus}`);
+                setBanner(
+                  `✨ 消行概念共振：${CONCEPTS[link.a].name} ↔ ${CONCEPTS[link.b].name}`,
+                  link.explain,
+                  '振',
+                  '#0d9488'
+                );
+              }
+            }
+          }
+          state.effects.push({ type: 'flashRow', row: r, start: now, duration: 340 });
+        });
+
+        for (const r of fullRows) {
+          state.board.splice(r, 1);
+          state.board.unshift(Array(COLS).fill(null));
+        }
+
+        const lineBase = [0, 120, 320, 580, 950][fullRows.length] || 1200;
+        const masteryBonus = themeMasteryCount * 250;
+        addScore(lineBase * state.level + masteryBonus);
+        addEnergy(fullRows.length * 16 + themeMasteryCount * 10);
+        state.lines += fullRows.length;
+        state.level = Math.floor(state.lines / 8) + 1;
+        sfx.clear(fullRows.length);
+
+        if (themeMasteryCount > 0) {
+          state.effects.push({
+            type: 'float',
+            x: (COLS * CELL) / 2,
+            y: fullRows[0] * CELL,
+            text: `🌟 主題貫通消行 +${masteryBonus}`,
+            color: '#22c55e',
+            start: now,
+            duration: 1300
+          });
+          if (rowLinksFound.size === 0 && triggeredLinks.size === 0) {
+            setBanner(
+              `🌟 主題貫通消行！額外 +${masteryBonus} 分`,
+              '同一橫行匯聚大量同主題概念，展現紮實專題連貫性！',
+              '貫',
+              '#16a34a'
+            );
+          }
+        }
+      }
+
+      updateHUD();
+
+      if (state.energy >= 100 && state.autoQuiz) {
+        spawnPiece();
+        if (state.status === 'playing') openQuizModal();
+        return;
+      }
+
+      spawnPiece();
+    }
+
+    function clearBottomRows(count = 2) {
+      for (let i = 0; i < count; i++) {
+        state.board.pop();
+        state.board.unshift(Array(COLS).fill(null));
+      }
+      state.effects.push({
+        type: 'float',
+        x: (COLS * CELL) / 2,
+        y: (ROWS - 2) * CELL,
+        text: '⚡ 答題獎勵：清除底部 2 行！',
+        color: '#22c55e',
+        start: performance.now(),
+        duration: 1400
+      });
+    }
+
+    // =========================================================================
+    // 9. Quiz Modal
+    // =========================================================================
+    let activeQuiz = null;
+    let quizAnswered = false;
+
+    function pickQuizQuestion() {
+      const pool = QUIZ_BANK
+        .map((q, idx) => ({ ...q, idx }))
+        .filter(q => state.themeFilter === 'all' || q.theme === state.themeFilter);
+      let unused = pool.filter(q => !state.usedQuizIndices.has(q.idx));
+      if (unused.length === 0) {
+        pool.forEach(q => state.usedQuizIndices.delete(q.idx));
+        unused = pool;
+      }
+      const chosen = unused[Math.floor(Math.random() * unused.length)];
+      state.usedQuizIndices.add(chosen.idx);
+      return chosen;
+    }
+
+    function openQuizModal() {
+      if (state.status !== 'playing' || state.energy < 100) return;
+      state.status = 'quiz';
+      state.energy = 0;
+      updateHUD();
+
+      activeQuiz = pickQuizQuestion();
+      quizAnswered = false;
+
+      const themeObj = THEMES[activeQuiz.theme];
+      el.quizThemeTag.textContent = themeObj.name;
+      el.quizThemeTag.style.color = themeObj.color;
+      el.quizQuestion.textContent = activeQuiz.q;
+      el.quizFeedback.classList.add('hidden');
+      el.quizContinueBtn.classList.add('hidden');
+      el.quizOptions.innerHTML = '';
+
+      const labels = ['A', 'B', 'C'];
+      activeQuiz.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `<span class="quiz-opt-key">${labels[i]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(i));
+        el.quizOptions.appendChild(btn);
+      });
+
+      el.quizModal.classList.remove('hidden');
+    }
+
+    function handleQuizAnswer(choiceIndex) {
+      if (quizAnswered || !activeQuiz) return;
+      quizAnswered = true;
+      state.quizTotal += 1;
+
+      const isCorrect = choiceIndex === activeQuiz.ans;
+      const buttons = el.quizOptions.querySelectorAll('button');
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        b.style.cursor = 'default';
+        if (idx === activeQuiz.ans) {
+          b.style.borderColor = '#16a34a';
+          b.style.background = 'rgba(22, 163, 74, 0.14)';
+        } else if (idx === choiceIndex && !isCorrect) {
+          b.style.borderColor = '#dc2626';
+          b.style.background = 'rgba(220, 38, 38, 0.14)';
+        }
+      });
+
+      el.quizFeedback.classList.remove('hidden');
+      if (isCorrect) {
+        state.quizCorrect += 1;
+        sfx.correct();
+        clearBottomRows(2);
+        addScore(300);
+        state.multiplierUntil = performance.now() + 15000;
+        el.quizFeedback.style.borderColor = '#16a34a';
+        el.quizFeedback.style.background = 'rgba(22, 163, 74, 0.10)';
+        el.quizFeedback.innerHTML = `<div style="font-weight:800;color:#16a34a;margin-bottom:4px;">答對了！獲得 +300 分、清除底部 2 行及 15 秒雙倍計分！</div><div>${activeQuiz.explain}</div>`;
+      } else {
+        sfx.wrong();
+        el.quizFeedback.style.borderColor = '#dc2626';
+        el.quizFeedback.style.background = 'rgba(220, 38, 38, 0.10)';
+        el.quizFeedback.innerHTML = `<div style="font-weight:800;color:#dc2626;margin-bottom:4px;">再接再厲！正確解析如下：</div><div>${activeQuiz.explain}</div>`;
+      }
+
+      updateHUD();
+      el.quizContinueBtn.classList.remove('hidden');
+    }
+
+    function closeQuizModal() {
+      el.quizModal.classList.add('hidden');
+      state.status = 'playing';
+      state.lastTime = performance.now();
+      updateInspectorUI();
+    }
+
+    // =========================================================================
+    // 10. Codex Modal
+    // =========================================================================
+    function openCodex() {
+      if (state.status === 'playing') {
+        state.preCodexStatus = 'playing';
+        state.status = 'paused';
+        el.pauseBtn.textContent = '繼續';
+      } else {
+        state.preCodexStatus = state.status;
+      }
+      renderCodexGrid();
+      el.codexModal.classList.remove('hidden');
+    }
+
+    function closeCodex() {
+      el.codexModal.classList.add('hidden');
+      if (state.preCodexStatus === 'playing') {
+        state.status = 'playing';
+        state.lastTime = performance.now();
+        el.pauseBtn.textContent = '暫停';
+      }
+      state.preCodexStatus = null;
+    }
+
+    function renderCodexGrid() {
+      const showAll = el.studyModeCheckbox.checked;
+      const filter = state.codexFilter;
+
+      const filtered = CONCEPT_LINKS.filter(link => {
+        if (filter === 'unlocked') return state.unlockedLinks.has(link.id);
+        if (filter === 'cross') return link.isCross;
+        if (filter === 't1' || filter === 't2' || filter === 't3') {
+          return CONCEPTS[link.a].theme === filter || CONCEPTS[link.b].theme === filter;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        el.codexGrid.innerHTML = `<div class="empty-hint" style="grid-column:1/-1;padding:28px;">此分類尚未有已解鎖的概念連線。可勾選上方「溫習模式」預覽全部解析！</div>`;
+        return;
+      }
+
+      el.codexGrid.innerHTML = filtered.map(link => {
+        const unlocked = state.unlockedLinks.has(link.id);
+        const visible = unlocked || showAll;
+        const cA = CONCEPTS[link.a];
+        const cB = CONCEPTS[link.b];
+        const tA = THEMES[cA.theme];
+        const tB = THEMES[cB.theme];
+
+        return `
+          <div class="codex-card ${visible ? '' : 'locked'}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="theme-pill" style="background:${tA.color};">${cA.name}</span>
+                <span style="font-size:12px;font-weight:800;color:var(--text-muted);">↔</span>
+                <span class="theme-pill" style="background:${tB.color};">${cB.name}</span>
+              </div>
+              <span class="badge-pill">${unlocked ? '已連線' : (showAll ? '溫習預覽' : '未解鎖')}</span>
+            </div>
+            <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;">
+              <span>${visible ? link.title : '？？？'}</span>
+              ${link.isCross ? '<span style="padding:1px 6px;border-radius:5px;font-size:11px;background:rgba(2,132,199,0.16);color:#0284c7;">跨主題</span>' : ''}
+            </div>
+            <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">
+              ${visible ? link.explain : '在遊戲中將這兩個概念方塊拼合相鄰，或在同列消行即可解鎖完整公民科解析。'}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. UI Updates
+    // =========================================================================
+    function updateHUD() {
+      el.scoreVal.textContent = state.score.toLocaleString();
+      el.bestScoreVal.textContent = state.bestScore.toLocaleString();
+      el.levelVal.textContent = state.level;
+      el.linesVal.textContent = state.lines;
+      el.linksVal.textContent = state.linkCount;
+      el.codexCountBadge.textContent = `${state.unlockedLinks.size}/${CONCEPT_LINKS.length}`;
+
+      const pct = Math.min(100, Math.round(state.energy));
+      el.energyText.textContent = `${pct} / 100`;
+      el.energyBar.style.width = `${pct}%`;
+
+      if (pct >= 100) {
+        el.triggerQuizBtn.disabled = state.status !== 'playing';
+        el.triggerQuizBtn.textContent = '⚡ 啟動公民科快問快答（消2行）';
+      } else {
+        el.triggerQuizBtn.disabled = true;
+        el.triggerQuizBtn.textContent = `能量未滿 (${pct}%)`;
+      }
+
+      if (isMultiplierActive()) {
+        const rem = Math.ceil((state.multiplierUntil - performance.now()) / 1000);
+        el.multiplierBanner.classList.remove('hidden');
+        el.multiplierTimer.textContent = Math.max(0, rem);
+      } else {
+        el.multiplierBanner.classList.add('hidden');
+      }
+    }
+
+    function updateInspectorUI() {
+      if (!state.current) return;
+      const concept = CONCEPTS[state.current.conceptId];
+      const theme = THEMES[concept.theme];
+      const onBoard = getBoardConceptSet();
+
+      el.activeThemeBadge.textContent = theme.short;
+      el.activeThemeBadge.style.background = theme.color;
+      el.activeConceptTitle.textContent = concept.name;
+      el.activeConceptShort.textContent = concept.short;
+      el.activeConceptDesc.textContent = concept.desc;
+
+      const eligibleIds = new Set(getEligibleConcepts().map(c => c.id));
+      const partners = (PARTNERS_BY_CONCEPT.get(concept.id) || []).filter(p => eligibleIds.has(p.partnerId));
+
+      el.activePartnersList.innerHTML = partners.map(({ partnerId }) => {
+        const pc = CONCEPTS[partnerId];
+        const pt = THEMES[pc.theme];
+        const exists = onBoard.has(partnerId);
+        return `
+          <span class="partner-chip ${exists ? 'on-board' : ''}">
+            <span class="dot" style="width:8px;height:8px;border-radius:99px;background:${pt.color};"></span>
+            <span>${pc.name}</span>
+            ${exists ? '<span style="color:#d97706;">★場上</span>' : ''}
+          </span>
+        `;
+      }).join('');
+    }
+
+    function drawMiniPiece(context, width, height, shapeKey, themeColor) {
+      context.clearRect(0, 0, width, height);
+      const matrix = SHAPES[shapeKey];
+      let minR = 99, maxR = -1, minC = 99, maxC = -1;
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (matrix[r][c]) {
+            minR = Math.min(minR, r); maxR = Math.max(maxR, r);
+            minC = Math.min(minC, c); maxC = Math.max(maxC, c);
+          }
+        }
+      }
+      const cols = maxC - minC + 1;
+      const rows = maxR - minR + 1;
+      const sz = Math.min(Math.floor((width - 14) / cols), Math.floor((height - 14) / rows), 15);
+      const offsetX = Math.floor((width - cols * sz) / 2);
+      const offsetY = Math.floor((height - rows * sz) / 2);
+
+      for (let r = minR; r <= maxR; r++) {
+        for (let c = minC; c <= maxC; c++) {
+          if (!matrix[r][c]) continue;
+          context.fillStyle = themeColor;
+          roundRect(context, offsetX + (c - minC) * sz + 1, offsetY + (r - minR) * sz + 1, sz - 2, sz - 2, 3);
+          context.fill();
+        }
+      }
+    }
+
+    function renderHoldUI() {
+      if (!state.hold) {
+        holdCtx.clearRect(0, 0, 84, 60);
+        el.holdConceptName.textContent = '尚未暫存';
+        el.holdConceptTheme.textContent = '點交換或按 C';
+        return;
+      }
+      const theme = THEMES[state.hold.concept.theme];
+      drawMiniPiece(holdCtx, 84, 60, state.hold.shapeKey, theme.color);
+      el.holdConceptName.textContent = state.hold.concept.name;
+      el.holdConceptTheme.textContent = theme.short;
+    }
+
+    function renderQueueUI() {
+      el.nextQueueContainer.innerHTML = '';
+      state.queue.slice(0, 3).forEach(item => {
+        const theme = THEMES[item.concept.theme];
+        const row = document.createElement('div');
+        row.className = 'queue-item';
+
+        const mini = document.createElement('canvas');
+        mini.style.width = '60px';
+        mini.style.height = '38px';
+        mini.className = 'mini-canvas';
+        const mCtx = mini.getContext('2d');
+        setupHiDPI(mini, mCtx, 60, 38);
+        drawMiniPiece(mCtx, 60, 38, item.shapeKey, theme.color);
+
+        const info = document.createElement('div');
+        info.style.minWidth = '0';
+        info.style.flex = '1';
+        info.innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="dot" style="width:8px;height:8px;border-radius:99px;background:${theme.color};"></span>
+            <span style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.concept.name}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);">${theme.short}・標記「${item.concept.short}」</div>
+        `;
+        row.appendChild(mini);
+        row.appendChild(info);
+        el.nextQueueContainer.appendChild(row);
+      });
+    }
+
+    function renderRecentLinksUI() {
+      if (state.recentLinks.length === 0) {
+        el.recentLinksList.innerHTML = `<div class="empty-hint">尚未觸發概念連線，試著把相關概念拼在一起！</div>`;
+        return;
+      }
+      el.recentLinksList.innerHTML = state.recentLinks.slice(0, 3).map(entry => {
+        const cA = CONCEPTS[entry.link.a];
+        const cB = CONCEPTS[entry.link.b];
+        return `
+          <div class="recent-item">
+            <div class="recent-head">
+              <span>${cA.name} ↔ ${cB.name}</span>
+              <span style="color:#0d9488;font-family:ui-monospace,monospace;">${entry.bonusText}</span>
+            </div>
+            <div class="recent-explain">${entry.link.title}：${entry.link.explain}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. Canvas Rendering
+    // =========================================================================
+    function roundRect(context, x, y, w, h, r) {
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.arcTo(x + w, y, x + w, y + h, r);
+      context.arcTo(x + w, y + h, x, y + h, r);
+      context.arcTo(x, y + h, x, y, r);
+      context.arcTo(x, y, x + w, y, r);
+      context.closePath();
+    }
+
+    function drawBlock(x, y, conceptId, options = {}) {
+      const concept = CONCEPTS[conceptId];
+      const theme = THEMES[concept.theme];
+      const px = x * CELL;
+      const py = y * CELL;
+      const pad = 1.5;
+      const size = CELL - pad * 2;
+
+      ctx.fillStyle = theme.color;
+      roundRect(ctx, px + pad, py + pad, size, size, 6);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      roundRect(ctx, px + pad + 1.5, py + pad + 1.5, size - 3, 6, 3);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      roundRect(ctx, px + pad + 1.5, py + pad + size - 5, size - 3, 3.5, 2);
+      ctx.fill();
+
+      if (options.isPartnerTarget) {
+        const pulse = 0.55 + 0.45 * Math.sin(performance.now() / 190);
+        ctx.save();
+        ctx.strokeStyle = `rgba(251, 191, 36, ${pulse.toFixed(2)})`;
+        ctx.lineWidth = 2.8;
+        roundRect(ctx, px + pad, py + pad, size, size, 6);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = theme.textOnBlock;
+      ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(concept.short, px + CELL / 2, py + CELL / 2 + 0.5);
+    }
+
+    function draw() {
+      const pal = getCanvasPalette();
+      const W = COLS * CELL;
+      const H = ROWS * CELL;
+
+      ctx.fillStyle = pal.boardBg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = pal.gridLine;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let c = 1; c < COLS; c++) {
+        ctx.moveTo(c * CELL + 0.5, 0);
+        ctx.lineTo(c * CELL + 0.5, H);
+      }
+      for (let r = 1; r < ROWS; r++) {
+        ctx.moveTo(0, r * CELL + 0.5);
+        ctx.lineTo(W, r * CELL + 0.5);
+      }
+      ctx.stroke();
+
+      const partnerIds = new Set();
+      if (state.current && state.status === 'playing') {
+        (PARTNERS_BY_CONCEPT.get(state.current.conceptId) || []).forEach(p => partnerIds.add(p.partnerId));
+      }
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = state.board[r][c];
+          if (cell) drawBlock(c, r, cell.conceptId, { isPartnerTarget: partnerIds.has(cell.conceptId) });
+        }
+      }
+
+      if (state.current && (state.status === 'playing' || state.status === 'paused' || state.status === 'quiz')) {
+        const gy = getGhostY();
+        const m = state.current.matrix;
+
+        ctx.save();
+        ctx.fillStyle = pal.ghostFill;
+        ctx.strokeStyle = pal.ghostStroke;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
+        for (let r = 0; r < m.length; r++) {
+          for (let c = 0; c < m[r].length; c++) {
+            if (!m[r][c]) continue;
+            const y = gy + r;
+            if (y < 0) continue;
+            roundRect(ctx, (state.current.x + c) * CELL + 2.5, y * CELL + 2.5, CELL - 5, CELL - 5, 5);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        for (let r = 0; r < m.length; r++) {
+          for (let c = 0; c < m[r].length; c++) {
+            if (!m[r][c]) continue;
+            const y = state.current.y + r;
+            if (y < 0) continue;
+            drawBlock(state.current.x + c, y, state.current.conceptId);
+          }
+        }
+      }
+
+      const now = performance.now();
+      state.effects = state.effects.filter(ef => now - ef.start < ef.duration);
+
+      for (const ef of state.effects) {
+        const t = (now - ef.start) / ef.duration;
+        const alpha = Math.max(0, 1 - t);
+
+        if (ef.type === 'flashRow') {
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.65).toFixed(2)})`;
+          ctx.fillRect(0, ef.row * CELL, W, CELL);
+        } else if (ef.type === 'arc') {
+          ctx.save();
+          ctx.strokeStyle = ef.color;
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(ef.x1, ef.y1);
+          ctx.lineTo(ef.x2, ef.y2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ef.x1, ef.y1, 5 * alpha + 2, 0, Math.PI * 2);
+          ctx.arc(ef.x2, ef.y2, 5 * alpha + 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (ef.type === 'float') {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const fy = Math.max(18, ef.y - t * 34);
+          const pw = ctx.measureText(ef.text).width + 16;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          roundRect(ctx, ef.x - pw / 2, fy - 12, pw, 24, 12);
+          ctx.fill();
+          ctx.fillStyle = ef.color;
+          ctx.fillText(ef.text, ef.x, fy);
+          ctx.restore();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 13. Game Loop & Lifecycle
+    // =========================================================================
+    function getDropInterval() {
+      const cfg = SPEED_CONFIG[state.speedMode] || SPEED_CONFIG.normal;
+      return Math.max(cfg.minDropMs, cfg.baseDropMs - (state.level - 1) * cfg.stepMs);
+    }
+
+    function showOverlay(mode) {
+      el.overlayStart.classList.add('hidden');
+      el.overlayPause.classList.add('hidden');
+      el.overlayGameOver.classList.add('hidden');
+
+      if (!mode) {
+        el.boardOverlay.classList.add('hidden');
+        return;
+      }
+      el.boardOverlay.classList.remove('hidden');
+      if (mode === 'start') el.overlayStart.classList.remove('hidden');
+      if (mode === 'pause') el.overlayPause.classList.remove('hidden');
+      if (mode === 'gameover') el.overlayGameOver.classList.remove('hidden');
+    }
+
+    function startNewGame() {
+      sfx.init();
+      state.board = createEmptyBoard();
+      state.status = 'playing';
+      state.current = null;
+      state.hold = null;
+      state.canHold = true;
+      state.queue = [];
+      state.shapeBag = [];
+      state.conceptBag = [];
+      state.score = 0;
+      state.lines = 0;
+      state.level = 1;
+      state.linkCount = 0;
+      state.energy = 0;
+      state.multiplierUntil = 0;
+      state.recentLinks = [];
+      state.quizCorrect = 0;
+      state.quizTotal = 0;
+      state.effects = [];
+      state.dropAcc = 0;
+      state.lastTime = performance.now();
+
+      el.pauseBtn.textContent = '暫停';
+      showOverlay(null);
+      setBanner('遊戲開始！', '留意場上金色閃爍方塊，將可配對概念方塊靠攏即觸發連線！');
+      renderHoldUI();
+      renderRecentLinksUI();
+      spawnPiece();
+      updateHUD();
+    }
+
+    function togglePause() {
+      if (state.status === 'playing') {
+        state.status = 'paused';
+        el.pauseBtn.textContent = '繼續';
+        showOverlay('pause');
+      } else if (state.status === 'paused') {
+        state.status = 'playing';
+        state.lastTime = performance.now();
+        el.pauseBtn.textContent = '暫停';
+        showOverlay(null);
+      }
+    }
+
+    function triggerGameOver() {
+      state.status = 'gameover';
+      sfx.gameOver();
+      saveProgress();
+      el.finalScore.textContent = state.score.toLocaleString();
+      el.finalLinks.textContent = state.linkCount;
+      el.finalCodex.textContent = `${state.unlockedLinks.size} / ${CONCEPT_LINKS.length}`;
+      el.finalQuiz.textContent = `${state.quizCorrect} / ${state.quizTotal}`;
+      showOverlay('gameover');
+    }
+
+    function loop(timestamp) {
+      if (state.status === 'playing') {
+        const dt = Math.min(100, timestamp - state.lastTime);
+        state.lastTime = timestamp;
+        state.dropAcc += dt;
+
+        if (state.dropAcc >= getDropInterval()) {
+          state.dropAcc = 0;
+          if (!movePiece(0, 1)) lockPiece();
+        }
+        if (isMultiplierActive() || !el.multiplierBanner.classList.contains('hidden')) {
+          updateHUD();
+        }
+      } else {
+        state.lastTime = timestamp;
+      }
+
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 14. iPad Hold-to-Repeat Buttons & Direct Canvas Touch Gestures
+    // =========================================================================
+    function triggerRepeatAction(action) {
+      if (state.status !== 'playing') return;
+      if (action === 'left') movePiece(-1, 0);
+      else if (action === 'right') movePiece(1, 0);
+      else if (action === 'down') {
+        if (movePiece(0, 1)) {
+          addScore(1);
+          state.dropAcc = 0;
+          updateHUD();
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-repeat]').forEach(btn => {
+      let delayTimer = null;
+      let repeatTimer = null;
+      const action = btn.dataset.repeat;
+
+      const stop = () => {
+        btn.classList.remove('pressed');
+        if (delayTimer) { clearTimeout(delayTimer); delayTimer = null; }
+        if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        sfx.init();
+        btn.classList.add('pressed');
+        triggerRepeatAction(action);
+        delayTimer = setTimeout(() => {
+          repeatTimer = setInterval(() => triggerRepeatAction(action), 62);
+        }, 170);
+      });
+
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointercancel', stop);
+      btn.addEventListener('pointerleave', stop);
+    });
+
+    document.querySelectorAll('[data-tap]').forEach(btn => {
+      const action = btn.dataset.tap;
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        sfx.init();
+        btn.classList.add('pressed');
+        if (state.status !== 'playing') return;
+        if (action === 'rotate') rotatePiece(1);
+        else if (action === 'hardDrop') hardDrop();
+        else if (action === 'hold') holdPiece();
+      });
+      const release = () => btn.classList.remove('pressed');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    });
+
+    // Direct Canvas Gestures (Tap = Rotate, Drag Left/Right = Move, Drag Down = Soft Drop, Fast Flick Down = Hard Drop)
+    let touchState = null;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (state.status !== 'playing') return;
+      e.preventDefault();
+      sfx.init();
+      canvas.setPointerCapture(e.pointerId);
+      touchState = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastStepX: e.clientX,
+        lastStepY: e.clientY,
+        startTime: performance.now(),
+        moved: false
+      };
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!touchState || e.pointerId !== touchState.id || state.status !== 'playing') return;
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const cellPx = Math.max(22, rect.width / COLS);
+
+      const dx = e.clientX - touchState.lastStepX;
+      if (Math.abs(dx) >= cellPx * 0.85) {
+        const steps = Math.trunc(dx / (cellPx * 0.85));
+        const dir = steps > 0 ? 1 : -1;
+        for (let i = 0; i < Math.abs(steps); i++) movePiece(dir, 0);
+        touchState.lastStepX += steps * cellPx * 0.85;
+        touchState.moved = true;
+      }
+
+      const dy = e.clientY - touchState.lastStepY;
+      if (dy >= cellPx * 0.9) {
+        const steps = Math.trunc(dy / (cellPx * 0.9));
+        for (let i = 0; i < steps; i++) {
+          if (movePiece(0, 1)) {
+            addScore(1);
+            state.dropAcc = 0;
+          }
+        }
+        updateHUD();
+        touchState.lastStepY += steps * cellPx * 0.9;
+        touchState.moved = true;
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!touchState || e.pointerId !== touchState.id) return;
+      const totalDx = e.clientX - touchState.startX;
+      const totalDy = e.clientY - touchState.startY;
+      const elapsed = performance.now() - touchState.startTime;
+
+      if (state.status === 'playing') {
+        if (!touchState.moved && Math.hypot(totalDx, totalDy) < 14 && elapsed < 260) {
+          rotatePiece(1);
+        } else if (totalDy > 65 && Math.abs(totalDy) > Math.abs(totalDx) * 1.6 && elapsed < 230) {
+          hardDrop();
+        }
+      }
+      touchState = null;
+    });
+
+    canvas.addEventListener('pointercancel', () => { touchState = null; });
+
+    // =========================================================================
+    // 15. Keyboard & Control Event Listeners
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (state.status === 'quiz') {
+        if (!quizAnswered && ['1', '2', '3'].includes(e.key)) {
+          e.preventDefault();
+          handleQuizAnswer(parseInt(e.key, 10) - 1);
+        } else if (quizAnswered && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          closeQuizModal();
+        }
+        return;
+      }
+
+      if (!el.codexModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeCodex();
+        return;
+      }
+
+      if (e.key === 'p' || e.key === 'P') {
+        if (state.status === 'playing' || state.status === 'paused') {
+          e.preventDefault();
+          togglePause();
+        }
+        return;
+      }
+
+      if (state.status !== 'playing') return;
+
+      switch (e.key) {
+        case 'ArrowLeft': case 'a': case 'A':
+          e.preventDefault(); movePiece(-1, 0); break;
+        case 'ArrowRight': case 'd': case 'D':
+          e.preventDefault(); movePiece(1, 0); break;
+        case 'ArrowDown': case 's': case 'S':
+          e.preventDefault();
+          if (movePiece(0, 1)) { addScore(1); state.dropAcc = 0; updateHUD(); }
+          break;
+        case 'ArrowUp': case 'x': case 'X':
+          e.preventDefault(); rotatePiece(1); break;
+        case 'z': case 'Z':
+          e.preventDefault(); rotatePiece(-1); break;
+        case ' ':
+          e.preventDefault(); hardDrop(); break;
+        case 'c': case 'C': case 'Shift':
+          e.preventDefault(); holdPiece(); break;
+      }
+    });
+
+    document.querySelectorAll('.speed-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.speedMode = btn.dataset.speed;
+        document.querySelectorAll('.speed-opt').forEach(b => {
+          b.classList.toggle('active', b.dataset.speed === state.speedMode);
+        });
+      });
+    });
+
+    el.themeSelect.addEventListener('change', (e) => {
+      state.themeFilter = e.target.value;
+      state.conceptBag = [];
+      if (state.status === 'playing' || state.status === 'paused') startNewGame();
+    });
+
+    el.touchModeToggle.addEventListener('click', () => {
+      state.showTouchDock = !state.showTouchDock;
+      applyTouchDockVisibility();
+    });
+
+    el.autoQuizToggle.addEventListener('click', () => {
+      state.autoQuiz = !state.autoQuiz;
+      el.autoQuizToggle.textContent = `問答：${state.autoQuiz ? '開' : '關'}`;
+    });
+
+    el.soundToggle.addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      el.soundToggle.textContent = `音效：${sfx.enabled ? '開' : '關'}`;
+    });
+
+    el.darkModeToggle.addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyThemeMode();
+      saveProgress();
+    });
+
+    el.startGameBtn.addEventListener('click', startNewGame);
+    el.playAgainBtn.addEventListener('click', startNewGame);
+    el.restartFromPauseBtn.addEventListener('click', startNewGame);
+    el.resumeGameBtn.addEventListener('click', togglePause);
+    el.pauseBtn.addEventListener('click', () => {
+      if (state.status === 'idle' || state.status === 'gameover') startNewGame();
+      else togglePause();
+    });
+    el.holdBtn.addEventListener('click', holdPiece);
+    el.triggerQuizBtn.addEventListener('click', openQuizModal);
+    el.quizContinueBtn.addEventListener('click', closeQuizModal);
+
+    el.codexBtn.addEventListener('click', openCodex);
+    el.viewAllLinksBtn.addEventListener('click', openCodex);
+    el.openCodexGameOverBtn.addEventListener('click', openCodex);
+    el.closeCodexBtn.addEventListener('click', closeCodex);
+    el.studyModeCheckbox.addEventListener('change', renderCodexGrid);
+
+    el.resetProgressBtn.addEventListener('click', () => {
+      if (!confirm('確定要清除本機已解鎖的概念圖譜與最高分紀錄嗎？')) return;
+      state.unlockedLinks.clear();
+      state.bestScore = 0;
+      saveProgress();
+      updateHUD();
+      renderCodexGrid();
+    });
+
+    document.querySelectorAll('.codex-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.codexFilter = tab.dataset.filter;
+        document.querySelectorAll('.codex-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.filter === state.codexFilter);
+        });
+        renderCodexGrid();
+      });
+    });
+
+    // Boot
+    applyThemeMode();
+    applyTouchDockVisibility();
+    state.board = createEmptyBoard();
+    refillQueue();
+    renderQueueUI();
+    renderHoldUI();
+    updateHUD();
+    showOverlay('start');
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
