@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="香港中學文憑試（DSE）公民與社會發展科 8分立場題可列印 A4 改正工作紙（PDE框架），支援切換學生空白版與教師參考答案版。" />
+  <title>公民與社會發展科・8分立場題 A4 改正工作紙（PDE框架）</title>
+  <style>
+    :root {
+      --bg: #eef2f1;
+      --paper: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #9ca3af;
+      --border-soft: #d1d5db;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --soft: #f3f4f6;
+      --success: #047857;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .toolbar-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--soft);
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--soft);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .toast {
+      max-width: 860px;
+      margin: 8px auto 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      display: none;
+    }
+    .toast.show {
+      display: block;
+    }
+
+    .page-wrap {
+      padding: 20px 14px 40px;
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 30px 34px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 18px 16px;
+      }
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sheet-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sheet-h1 {
+      margin: 4px 0 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .score-box {
+      border: 1.5px solid #374151;
+      border-radius: 8px;
+      padding: 7px 12px;
+      text-align: right;
+      font-size: 12px;
+    }
+    .score-box .score-line {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .meta-line {
+      flex: 1;
+      border-bottom: 1px solid #111827;
+      height: 18px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .box-muted {
+      background: var(--soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chk-sq {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid #111827;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .diag-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .writing-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 28px,
+        #9ca3af 28px,
+        #9ca3af 29px
+      );
+      width: 100%;
+    }
+
+    .write-card {
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    .write-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .answer-block {
+      display: none;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .answer-block p {
+      margin: 0 0 6px;
+    }
+    .answer-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    body.show-answers .answer-block {
+      display: block;
+    }
+    body.show-answers .blank-lines {
+      display: none;
+    }
+    body.hide-hints .hint-section {
+      display: none;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 14mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-wrap {
+        padding: 0 !important;
+      }
+      .sheet {
+        max-width: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .page-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div>
+        <div class="toolbar-title">公民與社會發展科・A4 改正工作紙（PDE 框架）</div>
+        <div class="toolbar-sub">可切換學生空白版／教師參考版，直接列印或另存 A4 PDF</div>
+      </div>
+      <div class="toolbar-actions">
+        <div class="seg">
+          <button type="button" id="btnStudent" class="active" onclick="setMode('student')">學生空白版</button>
+          <button type="button" id="btnTeacher" onclick="setMode('teacher')">教師參考版</button>
+        </div>
+        <button type="button" id="btnToggleHints" class="btn" onclick="toggleHints()">隱藏論點提示</button>
+        <button type="button" class="btn" onclick="copyWorksheetText()">複製純文字（Word）</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+        <a href="./" class="btn">💻 電子版改正網頁</a>
+      </div>
+    </div>
+    <div id="copyToast" class="toast">已複製完整文字版工作紙，可直接貼上至 Word 或 Google Docs 編輯！</div>
+  </header>
+
+  <main class="page-wrap">
+    <article class="sheet">
+
+      <!-- Header -->
+      <div class="sheet-header">
+        <div class="sheet-header-top">
+          <div>
+            <p class="eyebrow">香港中學文憑試（DSE）公民與社會發展科｜8分立場題專項訓練</p>
+            <h1 class="sheet-h1">低碳出行立場評論題 — PDE 框架改正工作紙</h1>
+          </div>
+          <div class="score-box">
+            <div style="color:var(--muted);">原題得分 → 改正得分</div>
+            <div class="score-line">___ / 8 → ___ / 8</div>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><strong>姓名：</strong><span class="meta-line"></span></div>
+          <div class="meta-item"><strong>班別：</strong><span class="meta-line"></span></div>
+          <div class="meta-item"><strong>學號：</strong><span class="meta-line"></span></div>
+          <div class="meta-item"><strong>日期：</strong><span class="meta-line"></span></div>
+        </div>
+      </div>
+
+      <!-- Part 1 -->
+      <section class="section avoid-break">
+        <h2 class="sec-title"><span class="sec-num">一</span>審題拆解與失分診斷</h2>
+
+        <div class="box box-muted" style="margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">原題目</div>
+          <div style="font-size:15px; font-weight:700; line-height:1.7;">
+            「就<u style="text-underline-offset:4px;">現時香港情況</u>，人們實踐<u style="text-underline-offset:4px;">低碳出行</u>是<u style="text-underline-offset:4px;">不容易</u>的。」你是否同意這個說法？<u style="text-underline-offset:4px;">參考資料及就你所知</u>，解釋你的答案。（8分）
+          </div>
+          <div class="grid-3" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-soft); font-size:12px;">
+            <div><strong>1. 低碳出行：</strong>日常交通減少碳排放（港鐵、電車、電動巴士、步行、單車、電動車）。</div>
+            <div><strong>2. 現時香港情況：</strong>緊扣香港地理環境、城市規劃、交通基建、政府政策及生活節奏。</div>
+            <div><strong>3. 不容易（障礙）：</strong>圍繞客觀條件限制或主觀成本（時間、金錢、安全、舒適度）論證。</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">自我錯因診斷（請在原卷出現的問題前打 ✓，並在改正時重點修正）：</div>
+          <div class="diag-grid">
+            <div><span class="chk-sq"></span>立場模糊，或未有於首段清晰表態</div>
+            <div><span class="chk-sq"></span>遺漏引用「參考資料」（只靠個人常識）</div>
+            <div><span class="chk-sq"></span>只列舉事例或抄資料，缺乏邏輯闡述（缺 E）</div>
+            <div><span class="chk-sq"></span>缺乏公民科核心概念詞</div>
+            <div><span class="chk-sq"></span>欠缺駁論段落，未能回應反方觀點</div>
+            <div><span class="chk-sq"></span>論點角度單一或重疊，缺乏多角度思考</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 2 -->
+      <section class="section avoid-break">
+        <h2 class="sec-title"><span class="sec-num">二</span>高分答題結構：PDE 推論框架與概念詞庫</h2>
+        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+          8分立場題建議採用「<strong>立場段 ＋ 兩段正論 ＋ 一段駁論</strong>」結構，每段均須完整包含 <strong>PDE 三步曲</strong>：
+        </p>
+
+        <div class="grid-3" style="margin-bottom:10px; font-size:12.5px;">
+          <div class="box">
+            <div style="font-weight:800; font-size:13.5px; margin-bottom:4px;">P｜主題句（Point）</div>
+            <div>開門見山提出該段核心論點，嵌入<strong>概念詞</strong>並明確指向「容易／不容易」。</div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border-soft); color:var(--muted);">
+              <strong>句式：</strong>首先，從……層面而言，……令低碳出行並不容易／其實不難。
+            </div>
+          </div>
+          <div class="box">
+            <div style="font-weight:800; font-size:13.5px; margin-bottom:4px;">D｜引用資料（Data）</div>
+            <div>準確援引<strong>試卷參考資料</strong>（數據或事例），並結合<strong>香港現況例子</strong>作佐證。</div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border-soft); color:var(--muted);">
+              <strong>句式：</strong>根據資料顯示，……此外，就香港現況所見，例如……
+            </div>
+          </div>
+          <div class="box">
+            <div style="font-weight:800; font-size:13.5px; margin-bottom:4px;">E｜闡述（Explanation）</div>
+            <div><strong>拿分關鍵！</strong>推論「為何」上述現象會增加成本或提供誘因，並於段末扣題。</div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border-soft); color:var(--muted);">
+              <strong>句式：</strong>這是因為……導致……（時間／金錢成本／誘因）。由此可見……
+            </div>
+          </div>
+        </div>
+
+        <div class="box" style="font-size:12.5px; line-height:1.75;">
+          <strong>高分概念詞庫（改正時請至少選用 4–6 個並以螢光筆標示）：</strong><br/>
+          <strong>【環境層面】</strong>碳排放、碳中和、可持續發展、綠色生活、生態足跡<br/>
+          <strong>【基建與規劃】</strong>城市規劃、人車爭路、單車友善政策、充電配套、公共交通網絡<br/>
+          <strong>【經濟與個人】</strong>機會成本（時間成本、金錢成本）、生活節奏、消費習慣、經濟誘因
+        </div>
+      </section>
+
+      <!-- Hint Bank -->
+      <section class="section hint-section avoid-break">
+        <h2 class="sec-title"><span class="sec-num" style="background:#4b5563;">參</span>正反兩方 PDE 論點參考庫（擇一立場，挑選 2 正論 ＋ 1 駁論）</h2>
+
+        <div class="grid-2" style="font-size:12px; line-height:1.65;">
+          <div class="box">
+            <div style="font-weight:800; font-size:13px; border-bottom:1px solid var(--border-soft); padding-bottom:5px; margin-bottom:8px;">
+              立場一：同意（實踐低碳出行「不容易」）
+            </div>
+            <div style="margin-bottom:7px;">
+              <strong>1. 城市規劃與基建配套不足：</strong><br/>
+              <strong>P</strong> 道路以汽車為本，欠完善步行及單車網絡。<br/>
+              <strong>D</strong> [參考資料] ＋ 市區（中環、旺角）路面狹窄，缺連貫單車徑及有蓋通道。<br/>
+              <strong>E</strong> 踏單車須面對「人車爭路」安全風險；夏季炎熱多雨令步行體驗差，降低棄用私家車意願。
+            </div>
+            <div style="margin-bottom:7px;">
+              <strong>2. 電動車配套與經濟門檻高：</strong><br/>
+              <strong>P</strong> 轉用電動車初始成本高且充電配套不足。<br/>
+              <strong>D</strong> [參考資料] ＋ 車價仍偏高、公共充電樁現「爭位」現象、舊屋苑安裝受限。<br/>
+              <strong>E</strong> 購車涉及沉重金錢成本，尋找充電位大增時間成本，配套失衡使車主卻步。
+            </div>
+            <div style="margin-bottom:7px;">
+              <strong>3. 生活節奏急促與機會成本：</strong><br/>
+              <strong>P</strong> 港人工時長、對點對點交通效率要求高。<br/>
+              <strong>D</strong> [參考資料] ＋ 跨區轉乘耗時，深夜部分地區公共交通班次疏落。<br/>
+              <strong>E</strong> 為減少時間與精力上的機會成本，市民傾向選用的士或私家車，難以長期堅持低碳出行。
+            </div>
+            <div style="border-top:1px solid var(--border-soft); padding-top:6px;">
+              <strong>駁論方向：</strong>先承認港鐵覆蓋廣；再反駁鐵路未能覆蓋偏遠地區及滿足點對點／載重／深夜需求，私家車數量仍高企。
+            </div>
+          </div>
+
+          <div class="box">
+            <div style="font-weight:800; font-size:13px; border-bottom:1px solid var(--border-soft); padding-bottom:5px; margin-bottom:8px;">
+              立場二：不同意（實踐低碳出行「並不難」）
+            </div>
+            <div style="margin-bottom:7px;">
+              <strong>1. 公共交通網絡極度發達：</strong><br/>
+              <strong>P</strong> 香港擁有全球頂尖集體運輸系統，低碳出行門檻極低。<br/>
+              <strong>D</strong> [參考資料] ＋ 港鐵覆蓋十八區，配合巴士、小巴及零排放電車，逾八至九成市民日常使用。<br/>
+              <strong>E</strong> 市民無須刻意改變生活習慣，日常乘搭公共交通已屬低人均碳排模式，實踐極為容易。
+            </div>
+            <div style="margin-bottom:7px;">
+              <strong>2. 政府政策推動與經濟誘因：</strong><br/>
+              <strong>P</strong> 政府透過財政補貼與綠色政策提供顯著經濟誘因。<br/>
+              <strong>D</strong> [參考資料] ＋ 公共交通費用補貼計劃、2元乘車優惠、引入電動巴士及渡輪。<br/>
+              <strong>E</strong> 相比私家車昂貴油費、隧道費及泊車費，公共交通划算得多，經濟誘因驅動市民低碳出行。
+            </div>
+            <div style="margin-bottom:7px;">
+              <strong>3. 環保意識提升與社區支援：</strong><br/>
+              <strong>P</strong> 市民環保意識提高，配合新發展區綠色基建推動低碳生活。<br/>
+              <strong>D</strong> [參考資料] ＋ 響應「無車日」、共享單車普及；將軍澳、啟德及新界單車徑網絡完善。<br/>
+              <strong>E</strong> 綠色出行成健康時尚風氣，新市鎮寬敞步行及單車空間令短途零碳接駁輕而易舉。
+            </div>
+            <div style="border-top:1px solid var(--border-soft); padding-top:6px;">
+              <strong>駁論方向：</strong>先承認市區單車徑及充電位不足；再反駁香港地少人多，低碳出行核心在「善用集體運輸」而非人人踩單車或買電動車。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 3: Writing Area -->
+      <section class="section page-break-before">
+        <h2 class="sec-title"><span class="sec-num">三</span>PDE 結構化改正寫作區</h2>
+
+        <!-- Intro -->
+        <div class="write-card avoid-break">
+          <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">【首段：明確立場】</div>
+          <div class="blank-lines" style="font-size:13.5px; line-height:1.9;">
+            我 <span class="chk-sq" style="margin-left:4px;"></span>同意 ／ <span class="chk-sq" style="margin-left:4px;"></span>不同意「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。以下我將參考資料及就我所知，從不同層面加以解釋。
+          </div>
+          <div class="answer-block">
+            <p><strong>【教師參考示範 — 同意立場】</strong></p>
+            <p>我同意「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。低碳出行指在日常交通中透過步行、踏單車、乘搭公共交通或駕駛電動車以減少碳排放。然而，受限於香港的城市規劃、新能源配套及急促的生活節奏，市民要全面實踐低碳出行仍面對重重障礙。</p>
+          </div>
+        </div>
+
+        <!-- Arg 1 -->
+        <div class="write-card avoid-break">
+          <div class="write-card-head">
+            <strong>【第二段：正論一】（採用 PDE 結構）</strong>
+            <span style="color:var(--muted);">建議角度：城市規劃與基建 / 公共交通網絡</span>
+          </div>
+          <div class="blank-lines" style="font-size:13px;">
+            <div style="margin-bottom:8px;">
+              <strong>P（主題句：提出核心論點＋概念詞）</strong>
+              <div class="writing-lines" style="height:58px;"></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <strong>D（引用資料：必須寫出參考資料重點＋香港現況例子）</strong>
+              <div class="writing-lines" style="height:87px;"></div>
+            </div>
+            <div>
+              <strong>E（闡述：邏輯推論為何「不容易／並不難」＋段末扣題）</strong>
+              <div class="writing-lines" style="height:116px;"></div>
+            </div>
+          </div>
+          <div class="answer-block">
+            <p><strong>[P 主題句]</strong> 首先，從城市規劃與基建配套層面而言，香港市區道路設計以汽車為本，缺乏完善的步行及單車網絡，限制了市民實踐低碳出行的選擇。</p>
+            <p><strong>[D 引用資料]</strong> 根據參考資料顯示（<em>*學生須補入原卷具體數據或事例</em>）；此外，就現時香港市區（如中環、旺角）所見，路面普遍狹窄且人多車多，缺乏連貫的單車徑，部分舊區亦欠缺有蓋行人通道或無障礙步行設施。</p>
+            <p><strong>[E 闡述]</strong> 由於市區路面環境擠迫及缺乏專用單車徑，市民若選擇踏單車通勤，需面對「人車爭路」的嚴重安全風險；加上香港夏季炎熱多雨，欠佳的步行環境令市民在出行時承受較高不適感，大大降低了他們放棄私家車或的士的意願。由此可見，客觀的城市規劃限制令低碳出行難以普及，故在香港實踐並不容易。</p>
+          </div>
+        </div>
+
+        <!-- Arg 2 -->
+        <div class="write-card avoid-break">
+          <div class="write-card-head">
+            <strong>【第三段：正論二】（採用 PDE 結構）</strong>
+            <span style="color:var(--muted);">建議角度：電動車配套與經濟門檻 / 政府補貼誘因 / 生活節奏</span>
+          </div>
+          <div class="blank-lines" style="font-size:13px;">
+            <div style="margin-bottom:8px;">
+              <strong>P（主題句：提出第二個不同層面的核心論點＋概念詞）</strong>
+              <div class="writing-lines" style="height:58px;"></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <strong>D（引用資料：必須寫出參考資料重點＋香港現況例子）</strong>
+              <div class="writing-lines" style="height:87px;"></div>
+            </div>
+            <div>
+              <strong>E（闡述：扣緊時間／金錢機會成本或經濟誘因＋段末扣題）</strong>
+              <div class="writing-lines" style="height:116px;"></div>
+            </div>
+          </div>
+          <div class="answer-block">
+            <p><strong>[P 主題句]</strong> 其次，從經濟門檻與生活節奏而言，轉用新能源交通工具的配套不足及高昂的機會成本，令市民難以長期實踐低碳出行。</p>
+            <p><strong>[D 引用資料]</strong> 根據參考資料指出（<em>*學生須補入原卷相關數據或事例</em>）；同時，現時香港雖然推行電動車「一換一」計劃，但電動車售價仍偏高，公共充電樁數目追不上車輛增長，不時出現「爭充電位」情況；加上不少市民需跨區工作，深夜部分地區公共交通班次疏落。</p>
+            <p><strong>[E 闡述]</strong> 對有駕駛需要的家庭而言，購置電動車涉及沉重的金錢成本，而屋苑安裝充電設施受業主立案法團或電力負荷限制，車主須額外花時間尋找公共充電站，大增時間成本。另一方面，香港人工作節奏急促，若低碳轉乘意味要犧牲個人休息時間，過高的機會成本自然令人卻步。因此，現時在香港實踐低碳出行絕不容易。</p>
+          </div>
+        </div>
+
+        <!-- Rebuttal -->
+        <div class="write-card avoid-break">
+          <div class="write-card-head">
+            <strong>【第四段：駁論（高分關鍵）】（讓步 ＋ PDE 反駁）</strong>
+            <span style="color:var(--muted);">先回應對方觀點，再指出其局限</span>
+          </div>
+          <div class="blank-lines" style="font-size:13px;">
+            <div style="margin-bottom:8px;">
+              <strong>讓步（承認對方部分道理：有人或會認為……誠然……）</strong>
+              <div class="writing-lines" style="height:58px;"></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <strong>P（反駁主題句：然而，這說法忽略了……／只適用於部分情況……）</strong>
+              <div class="writing-lines" style="height:58px;"></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <strong>D（引用資料／現況反證：根據資料及香港現況……）</strong>
+              <div class="writing-lines" style="height:58px;"></div>
+            </div>
+            <div>
+              <strong>E（闡述對方局限並重申己方立場：由此可見……）</strong>
+              <div class="writing-lines" style="height:87px;"></div>
+            </div>
+          </div>
+          <div class="answer-block">
+            <p><strong>[讓步]</strong> 有人或會認為，香港公共交通網絡極度發達，港鐵覆蓋全港十八區，加上政府提供交通費補貼，市民日常乘搭公共交通已能輕鬆做到低碳出行。</p>
+            <p><strong>[P 反駁主題句]</strong> 然而，這種說法只適用於鐵路沿線地區及一般通勤需要，忽略了公共交通在覆蓋範圍與點對點彈性上的局限。</p>
+            <p><strong>[D 引用資料／現況]</strong> 根據參考資料及香港現況，居住在偏遠地區的居民仍面對接駁不便問題；同時，對於需要運送重物、接載長幼或跨區深夜出行的人士，公共交通仍難完全取代私家車，近年香港私家車登記數量亦維持在高位。</p>
+            <p><strong>[E 闡述並重申立場]</strong> 當集體運輸未能全面滿足多元化的出行需求，而替代的綠色出行（單車、電動車）又受制於基建與成本時，社會整體便難以實現普及的低碳轉型。綜上所述，我同意就現時香港情況，人們實踐低碳出行是不容易的。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 4 -->
+      <section class="grid-2 avoid-break" style="font-size:12.5px;">
+        <div class="box">
+          <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">四、學生提交前自評檢核表</div>
+          <div style="margin-bottom:5px;"><span class="chk-sq"></span>首段已清晰表明「同意」或「不同意」立場</div>
+          <div style="margin-bottom:5px;"><span class="chk-sq"></span>每段論點完整包含 <strong>P（主題句）＋ D（引用資料）＋ E（闡述）</strong></div>
+          <div style="margin-bottom:5px;"><span class="chk-sq"></span>至少兩次具體引用試卷「參考資料」內容</div>
+          <div style="margin-bottom:5px;"><span class="chk-sq"></span>已運用至少 4 個公民科高分概念詞</div>
+          <div style="margin-bottom:5px;"><span class="chk-sq"></span>已撰寫駁論段（先讓步、後反駁並拉回立場）</div>
+          <div><span class="chk-sq"></span>段末緊扣題目「現時香港情況」及「不容易／並不難」</div>
+        </div>
+
+        <div class="box" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">教師評核與回饋</div>
+            <div class="writing-lines" style="height:116px;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding-top:8px; margin-top:8px; border-top:1px solid var(--border-soft); font-size:12px;">
+            <span>改正表現：<span class="chk-sq"></span>達標 <span class="chk-sq" style="margin-left:4px;"></span>良好 <span class="chk-sq" style="margin-left:4px;"></span>優秀</span>
+            <span>教師簽署：________</span>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <script>
+    let hintsVisible = true;
+
+    function setMode(mode) {
+      const isTeacher = mode === 'teacher';
+      document.body.classList.toggle('show-answers', isTeacher);
+      document.getElementById('btnStudent').classList.toggle('active', !isTeacher);
+      document.getElementById('btnTeacher').classList.toggle('active', isTeacher);
+    }
+
+    function toggleHints() {
+      hintsVisible = !hintsVisible;
+      document.body.classList.toggle('hide-hints', !hintsVisible);
+      document.getElementById('btnToggleHints').textContent = hintsVisible ? '隱藏論點提示' : '顯示論點提示';
+    }
+
+    function copyWorksheetText() {
+      const plainText = [
+        '公民與社會發展科 8分立場題改正工作紙（PDE 框架）',
+        '姓名：____________　班別：______　學號：____　日期：________　原得分：___/8 → 改正得分：___/8',
+        '',
+        '【題目】',
+        '「就現時香港情況，人們實踐低碳出行是不容易的。」你是否同意這個說法？參考資料及就你所知，解釋你的答案。（8分）',
+        '',
+        '【一、失分自我診斷（請在適用項目打 ✓）】',
+        '[ ] 立場模糊，或未有於首段清晰表態',
+        '[ ] 遺漏引用「參考資料」（只靠個人知識作答）',
+        '[ ] 只列舉事例或抄資料，缺乏邏輯闡述（缺 E）',
+        '[ ] 缺乏公民科核心概念詞',
+        '[ ] 欠缺駁論段落，未能回應另一方觀點',
+        '[ ] 論點單一或重疊，未能展現多角度思考',
+        '',
+        '【二、PDE 答題框架】',
+        '• P（主題句）：開門見山提出核心論點，嵌入概念詞並指向立場。',
+        '• D（引用資料）：準確引用試卷「參考資料」（數據／事例）並結合香港現況。',
+        '• E（闡述）：推論「為什麼」該現象令低碳出行容易或不容易（扣緊成本、便利性、誘因），並於段末扣題。',
+        '',
+        '【高分概念詞庫】',
+        '• 環境層面：碳排放、碳中和、可持續發展、綠色生活、生態足跡',
+        '• 基建與規劃：城市規劃、人車爭路、單車友善政策、充電配套、公共交通網絡',
+        '• 經濟與個人：機會成本（時間成本、金錢成本）、生活節奏、消費習慣、經濟誘因',
+        '',
+        '【三、PDE 結構化改正寫作區】',
+        '首段（明確立場）：我 [ 同意 / 不同意 ]「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。',
+        '',
+        '第二段（正論一）：',
+        'P（主題句）：____________________________________________________________',
+        'D（引用資料及現況）：____________________________________________________',
+        'E（闡述及扣題）：________________________________________________________',
+        '',
+        '第三段（正論二）：',
+        'P（主題句）：____________________________________________________________',
+        'D（引用資料及現況）：____________________________________________________',
+        'E（闡述及扣題）：________________________________________________________',
+        '',
+        '第四段（駁論 — 7-8分關鍵）：',
+        '讓步（對方觀點）：有人或會認為……________________________________________',
+        'P（反駁主題句）：然而，__________________________________________________',
+        'D（引用資料／現況）：____________________________________________________',
+        'E（闡述局限並重申立場）：________________________________________________',
+        '',
+        '【四、學生提交前自評檢核表】',
+        '[ ] 首段立場明確',
+        '[ ] 每段論點完整包含 P（主題句）+ D（引用資料）+ E（闡述）',
+        '[ ] 至少兩次具體引用試卷參考資料',
+        '[ ] 運用至少 4 個高分概念詞',
+        '[ ] 包含駁論段落（先讓步後反駁）',
+        '[ ] 段末扣緊題目「現時香港情況」及「不容易／並不難」'
+      ].join('\n');
+
+      navigator.clipboard.writeText(plainText).then(() => {
+        const t = document.getElementById('copyToast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3500);
+      }).catch(() => alert('請手動選取內容複製。'));
+    }
+  </script>
+</body>
+</html>

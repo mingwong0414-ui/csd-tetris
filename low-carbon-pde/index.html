@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="香港中學文憑試（DSE）公民與社會發展科 8分立場題電子版 PDE 框架改正網頁：低碳出行立場評論題，支援 iPad、手機與電腦線上作答及匯出提交。" />
+  <title>公民與社會發展科・電子版 PDE 改正工作坊（低碳出行 8分題）</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-soft: #ccfbf1;
+      --primary-ink: #ffffff;
+      --link: #0369a1;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #b91c1c;
+
+      --p-ink: #1e40af;
+      --p-bg: #eff6ff;
+      --p-border: #bfdbfe;
+
+      --d-ink: #065f46;
+      --d-bg: #ecfdf5;
+      --d-border: #a7f3d0;
+
+      --e-ink: #92400e;
+      --e-bg: #fffbeb;
+      --e-border: #fde68a;
+
+      --c-ink: #5b21b6;
+      --c-bg: #f5f3ff;
+      --c-border: #ddd6fe;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      padding: 12px 0 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-title {
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      color: var(--primary);
+      border-color: var(--primary);
+      background: #f0fdfa;
+      transition: background 0.15s ease;
+    }
+    .pill-link:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Step Tabs */
+    .step-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .step-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-tab {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .step-tab:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .step-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+    }
+
+    /* Main Content */
+    .app-main {
+      padding: 20px 0 44px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Question Box */
+    .question-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    .kw-btn {
+      background: none;
+      border: none;
+      padding: 0 2px;
+      font-size: inherit;
+      font-weight: 800;
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      border-radius: 4px;
+    }
+    .kw-btn:hover {
+      background: #e0f2fe;
+    }
+
+    .tip-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #f0fdfa;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Form Controls — 16px prevents iPad/iPhone Safari auto-zoom */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Diagnosis Checkboxes */
+    .diag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .diag-item:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .diag-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .advice-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* PDE Badges & Highlights */
+    .badge-p { background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--p-border); }
+    .badge-d { background: var(--d-bg); color: var(--d-ink); border: 1px solid var(--d-border); }
+    .badge-e { background: var(--e-bg); color: var(--e-ink); border: 1px solid var(--e-border); }
+    .badge-c { background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-border); }
+
+    .pde-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pde-card {
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      font-size: 13px;
+    }
+    .pde-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .hl-p { background: var(--p-bg); border-bottom: 2px solid #2563eb; border-radius: 3px; padding: 1px 3px; }
+    .hl-d { background: var(--d-bg); border-bottom: 2px solid #059669; border-radius: 3px; padding: 1px 3px; }
+    .hl-e { background: var(--e-bg); border-bottom: 2px solid #d97706; border-radius: 3px; padding: 1px 3px; }
+    .hl-c { background: var(--c-bg); border-bottom: 2px solid #7c3aed; border-radius: 3px; padding: 1px 3px; }
+
+    .demo-para {
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .arg-card {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .arg-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .arg-line {
+      margin: 5px 0;
+      line-height: 1.65;
+    }
+    .arg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Writing Rows */
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .field-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scaffold-link {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--link);
+      text-decoration: underline;
+    }
+    .hint-drawer {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #f0fdfa;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* Sticky Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    .progress-track {
+      height: 9px;
+      width: 100%;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .check-ok {
+      color: var(--success);
+      font-weight: 800;
+    }
+    .check-todo {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* Concept Chips */
+    .chip-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .chip.used {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Preview & Stats */
+    .essay-preview {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      padding: 20px;
+      font-size: 15px;
+      line-height: 2;
+    }
+    .essay-preview p {
+      margin: 0 0 14px;
+    }
+    .essay-preview p:last-child {
+      margin-bottom: 0;
+    }
+    .concept-mark {
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+    }
+
+    .stat-tile {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .toast {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Print Report */
+    .print-only {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="header-top">
+          <div>
+            <div class="brand-eyebrow">香港中學文憑試（DSE）公民與社會發展科・8分立場題互動改正</div>
+            <h1 class="brand-title">低碳出行立場評論題 — 電子版 PDE 改正工作坊</h1>
+          </div>
+          <div class="header-meta">
+            <span id="saveIndicator" class="save-status">自動儲存中</span>
+            <span id="headerProgressBadge" class="pill">達標 0/6</span>
+            <span id="headerWordBadge" class="pill">0 字</span>
+            <a href="./worksheet.html" class="pill pill-link">📄 A4 紙本工作紙</a>
+          </div>
+        </div>
+
+        <nav class="step-nav" aria-label="改正步驟">
+          <button type="button" class="step-tab active" data-step="1" onclick="goStep(1)">1. 審題與錯因診斷</button>
+          <button type="button" class="step-tab" data-step="2" onclick="goStep(2)">2. PDE 拆解與論點庫</button>
+          <button type="button" class="step-tab" data-step="3" onclick="goStep(3)">3. PDE 線上改正寫作</button>
+          <button type="button" class="step-tab" data-step="4" onclick="goStep(4)">4. 合成文章與提交</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container app-main">
+
+      <!-- ==================== STEP 1 ==================== -->
+      <section id="step-1" class="step-panel stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">第一步：精準審題（點擊底線關鍵詞查看考評要求）</h2>
+              <p class="card-sub">8分立場題建議結構：首段立場 ＋ 兩段正論（PDE）＋ 一段駁論（讓步＋PDE）</p>
+            </div>
+            <span class="pill">滿分：8 分</span>
+          </div>
+
+          <div class="question-box">
+            「就<button type="button" class="kw-btn" onclick="showKeywordTip('hk')">現時香港情況</button>，人們實踐<button type="button" class="kw-btn" onclick="showKeywordTip('lowcarbon')">低碳出行</button>是<button type="button" class="kw-btn" onclick="showKeywordTip('hard')">不容易</button>的。」你是否同意這個說法？<button type="button" class="kw-btn" onclick="showKeywordTip('data')">參考資料及就你所知</button>，解釋你的答案。（8分）
+          </div>
+
+          <div id="keywordTipBox" class="tip-box">
+            <strong>審題提示：</strong>點擊上方任一底線關鍵詞，即時查看評分準則與常見扣分陷阱。
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:14px;">學生基本資料與原卷參考資料備忘</h3>
+            <div class="field-grid">
+              <label>
+                <span class="field-label">姓名</span>
+                <input id="studentName" type="text" class="input" placeholder="例如：陳大文" oninput="onStateChange()" />
+              </label>
+              <label>
+                <span class="field-label">班別</span>
+                <input id="studentClass" type="text" class="input" placeholder="例如：4A" oninput="onStateChange()" />
+              </label>
+              <label>
+                <span class="field-label">學號</span>
+                <input id="studentNo" type="text" class="input" placeholder="例如：08" oninput="onStateChange()" />
+              </label>
+              <label>
+                <span class="field-label">原試卷得分（/8）</span>
+                <select id="origScore" class="select" onchange="onStateChange()">
+                  <option value="">請選擇</option>
+                  <option value="0">0 分</option><option value="1">1 分</option><option value="2">2 分</option>
+                  <option value="3">3 分</option><option value="4">4 分</option><option value="5">5 分</option>
+                  <option value="6">6 分</option><option value="7">7 分</option><option value="8">8 分</option>
+                </select>
+              </label>
+            </div>
+
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft);">
+              <label for="sourceNotes" class="field-label" style="color:var(--text);">
+                摘錄試卷「參考資料」重點（選填，寫作時會常駐右側欄方便引用 D）
+              </label>
+              <textarea id="sourceNotes" class="textarea" rows="3" oninput="onStateChange()"
+                placeholder="例如：資料A顯示香港公共電動車充電位比例緊張；資料B顯示近九成市民日常乘搭公共交通工具……"></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:6px;">自我失分診斷</h3>
+            <p class="card-sub" style="margin-bottom:12px;">勾選原卷被扣分的原因，系統會即時整理你的優先改正重點：</p>
+            <div id="diagnosisList" class="stack" style="gap:8px;"></div>
+            <div id="diagnosisAdvice" class="advice-box">
+              請勾選你在原卷出現的問題，系統會顯示針對性改正處方。
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" onclick="goStep(2)">下一步：學習 PDE 結構與論點庫 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2 ==================== -->
+      <section id="step-2" class="step-panel stack hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">PDE 推論三步曲（點擊篩選按鈕觀察各部分功能）</h2>
+              <p class="card-sub">每段論點均須包含 P（主題句）、D（引用資料）、E（闡述），缺一不可。</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" id="demoBtn-all" class="btn btn-sm btn-primary" onclick="setDemoFilter('all')">全部顯示</button>
+              <button type="button" id="demoBtn-p" class="btn btn-sm badge-p" onclick="setDemoFilter('p')">只看 P 主題句</button>
+              <button type="button" id="demoBtn-d" class="btn btn-sm badge-d" onclick="setDemoFilter('d')">只看 D 引用資料</button>
+              <button type="button" id="demoBtn-e" class="btn btn-sm badge-e" onclick="setDemoFilter('e')">只看 E 闡述</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="pde-card badge-p">
+              <strong>P｜主題句（Point）</strong>
+              開門見山提出核心論點，嵌入公民科<strong>概念詞</strong>，並直接回應「容易／不容易」。
+            </div>
+            <div class="pde-card badge-d">
+              <strong>D｜引用資料（Data）</strong>
+              準確引用題目<strong>參考資料</strong>（數據或事例），並結合<strong>香港現況例子</strong>佐證。
+            </div>
+            <div class="pde-card badge-e">
+              <strong>E｜闡述（Explanation）</strong>
+              <strong>拿分關鍵！</strong>推論因果關係（為何增加成本或提供誘因），並於段末扣回題目立場。
+            </div>
+          </div>
+
+          <div class="demo-para">
+            <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">範例段落拆解（立場：同意不容易）：</div>
+            <span id="demoPartP" class="hl-p">【P】首先，香港城市規劃以汽車為本，缺乏完善的步行及單車配套，限制了市民的綠色出行選擇。</span>
+            <span id="demoPartD" class="hl-d">【D】根據參考資料顯示（此處代入原卷數據或事例）；此外，香港市區如中環、旺角路面狹窄且人多車多，缺乏連貫單車徑，部分舊區亦有蓋行人通道不足。</span>
+            <span id="demoPartE" class="hl-e">【E】由於市區路面擠迫，市民踏單車通勤須面對「人車爭路」的安全風險；加上夏季炎熱多雨，步行環境欠佳，大幅降低市民棄用私家車或的士的意願。由此可見，客觀規劃限制令低碳出行難以普及，在香港實踐並不容易。</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">正反兩方 PDE 論點靈感庫</h2>
+              <p class="card-sub">切換立場瀏覽 3 組正論與 1 組駁論，並可一鍵設為你的寫作提示。</p>
+            </div>
+            <div class="seg-control">
+              <button type="button" id="bankTabAgree" class="seg-btn active" onclick="setBankStance('agree')">立場一：同意（不容易）</button>
+              <button type="button" id="bankTabDisagree" class="seg-btn" onclick="setBankStance('disagree')">立場二：不同意（並不難）</button>
+            </div>
+          </div>
+
+          <div id="argumentBankGrid" class="grid-2"></div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" onclick="goStep(1)">← 返回審題診斷</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(3)">下一步：開始 PDE 線上改正寫作 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3 ==================== -->
+      <section id="step-3" class="step-panel stack hidden">
+        <div class="studio-grid">
+
+          <!-- Writing Area -->
+          <div class="stack">
+            <!-- Intro -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">首段：明確表明立場</h2>
+                <div class="seg-control">
+                  <button type="button" id="stanceBtnAgree" class="seg-btn active" onclick="setWritingStance('agree')">同意（不容易）</button>
+                  <button type="button" id="stanceBtnDisagree" class="seg-btn" onclick="setWritingStance('disagree')">不同意（並不難）</button>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <button type="button" class="btn btn-sm" onclick="applyIntroScaffold()">＋ 套用首段立場句式</button>
+                <button type="button" class="btn btn-sm" onclick="loadSampleEssay()">載入滿分 PDE 示範參考</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="clearWriting()">清空重寫</button>
+              </div>
+
+              <textarea id="f_intro" class="textarea" rows="3" onfocus="setActiveField(this)" oninput="onStateChange()"
+                placeholder="請清晰表明「同意」或「不同意」，並簡要界定「低碳出行」或預告論述角度……"></textarea>
+            </div>
+
+            <!-- Main Argument 1 -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h2 class="card-title">第二段：正論一（PDE 結構）</h2>
+                <button type="button" class="scaffold-link" onclick="toggleHintBox('hintBox1')">展開／收起論點提示</button>
+              </div>
+              <div id="hintBox1" class="hint-drawer hidden"></div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_a1_p" class="pde-tag badge-p">P｜主題句（核心論點＋概念詞）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_a1_p', '首先，從城市規劃／公共交通網絡層面而言，')">＋插入起筆句式</button>
+                </div>
+                <textarea id="f_a1_p" class="textarea" rows="2" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="開門見山提出第一個層面的論點，並融入概念詞（如「城市規劃」、「公共交通網絡」）……"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_a1_d" class="pde-tag badge-d">D｜引用資料（試卷參考資料＋香港現況）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_a1_d', '根據參考資料顯示，……；此外，就現時香港情況所見，')">＋插入引用句式</button>
+                </div>
+                <textarea id="f_a1_d" class="textarea" rows="3" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="寫出參考資料的具體數據或事例，並結合香港現況例子（如中環、旺角、港鐵網絡等）……"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_a1_e" class="pde-tag badge-e">E｜闡述（邏輯推論＋段末扣題）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_a1_e', '這是因為……，導致市民面對……的成本／誘因。由此可見，就現時香港情況，實踐低碳出行')">＋插入推論句式</button>
+                </div>
+                <textarea id="f_a1_e" class="textarea" rows="3" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="解釋為何上述現象會增加實踐障礙（時間、金錢、安全）或降低門檻，最後扣回題目……"></textarea>
+              </div>
+            </div>
+
+            <!-- Main Argument 2 -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h2 class="card-title">第三段：正論二（PDE 結構 — 另一個角度）</h2>
+                <button type="button" class="scaffold-link" onclick="toggleHintBox('hintBox2')">展開／收起論點提示</button>
+              </div>
+              <div id="hintBox2" class="hint-drawer hidden"></div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_a2_p" class="pde-tag badge-p">P｜主題句（第二個層面的論點＋概念詞）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_a2_p', '其次，從經濟成本與配套／政府政策誘因而言，')">＋插入起筆句式</button>
+                </div>
+                <textarea id="f_a2_p" class="textarea" rows="2" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="從另一角度立論（如充電配套、機會成本、政府財政補貼、社區綠色基建）……"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_a2_d" class="pde-tag badge-d">D｜引用資料（試卷參考資料＋香港現況）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_a2_d', '參考資料指出，……；同時，現時香港')">＋插入引用句式</button>
+                </div>
+                <textarea id="f_a2_d" class="textarea" rows="3" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="援引資料相關事例或數據，配合香港例子（如電動車充電樁、一換一計劃、2元乘車優惠等）……"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_a2_e" class="pde-tag badge-e">E｜闡述（邏輯推論＋段末扣題）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_a2_e', '在……的影響下，市民須承擔／享有……因此，現時香港人實踐低碳出行')">＋插入推論句式</button>
+                </div>
+                <textarea id="f_a2_e" class="textarea" rows="3" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="深入闡述因果邏輯（金錢成本、時間成本、經濟誘因），並緊扣題目作小結……"></textarea>
+              </div>
+            </div>
+
+            <!-- Rebuttal -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h2 class="card-title">第四段：駁論（7-8分關鍵｜讓步 ＋ PDE 反駁）</h2>
+                <button type="button" class="scaffold-link" onclick="toggleHintBox('hintBoxReb')">展開／收起駁論提示</button>
+              </div>
+              <div id="hintBoxReb" class="hint-drawer hidden"></div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_reb_c" class="pde-tag badge-c">讓步｜先承認另一方部分道理</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_reb_c', '有人或會認為，')">＋插入讓步句式</button>
+                </div>
+                <textarea id="f_reb_c" class="textarea" rows="2" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="簡要指出反方觀點（如「有人或會認為，香港公共交通發達……」或「有人或會指出，市區單車徑不足……」）"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_reb_p" class="pde-tag badge-p">P｜反駁主題句（轉折並指出對方局限）</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_reb_p', '然而，這種說法忽略了')">＋插入反駁轉折</button>
+                </div>
+                <textarea id="f_reb_p" class="textarea" rows="2" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="用「然而／但是／不過」轉折，指出對方論點的盲點或局限……"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_reb_d" class="pde-tag badge-d">D｜資料或現況反證</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_reb_d', '根據資料及香港現況可見，')">＋插入反證句式</button>
+                </div>
+                <textarea id="f_reb_d" class="textarea" rows="2" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="以資料或香港實際情況反證……"></textarea>
+              </div>
+
+              <div class="field-block">
+                <div class="field-row-top">
+                  <label for="f_reb_e" class="pde-tag badge-e">E｜闡述局限並重申己方立場</label>
+                  <button type="button" class="scaffold-link" onclick="insertScaffold('f_reb_e', '由此可見，對方觀點未能全面反映現況。綜上所述，我')">＋插入總結句式</button>
+                </div>
+                <textarea id="f_reb_e" class="textarea" rows="2" onfocus="setActiveField(this)" oninput="onStateChange()"
+                  placeholder="說明為何己方理據更具說服力，最後重申立場作總結……"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Right Sidebar -->
+          <aside class="sidebar">
+            <div class="card">
+              <div class="card-header" style="margin-bottom:4px;">
+                <h3 class="card-title" style="font-size:15px;">即時 PDE 達標檢核</h3>
+                <span id="liveScoreText" style="font-size:13px; font-weight:800; color:var(--primary);">0 / 6 項</span>
+              </div>
+              <div class="progress-track">
+                <div id="liveProgressBar" class="progress-fill"></div>
+              </div>
+              <ul id="liveChecklist" class="check-list"></ul>
+              <div style="display:flex; justify-content:space-between; margin-top:12px; padding-top:10px; border-top:1px solid var(--border-soft); font-size:12px; color:var(--muted);">
+                <span>建議字數：450–650 字</span>
+                <strong id="sidebarWordCount" style="color:var(--text);">目前 0 字</strong>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="margin-bottom:4px;">
+                <h3 class="card-title" style="font-size:15px;">高分概念詞庫（點擊插入）</h3>
+                <span id="conceptCountBadge" style="font-size:12px; font-weight:700; color:var(--muted);">已用 0 個</span>
+              </div>
+              <p class="card-sub">先點選左側輸入框，再按下方概念詞即可插入；已用詞會自動打 ✓。</p>
+              <div id="conceptChipsContainer"></div>
+            </div>
+
+            <div id="sidebarSourceCard" class="card hidden">
+              <h3 class="card-title" style="font-size:15px; margin-bottom:6px;">我的原卷參考資料備忘</h3>
+              <p id="sidebarSourceText" style="margin:0; font-size:13px; color:var(--muted); white-space:pre-wrap;"></p>
+            </div>
+          </aside>
+
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" onclick="goStep(2)">← 返回論點庫</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(4)">下一步：檢視合成文章與提交 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 4 ==================== -->
+      <section id="step-4" class="step-panel stack hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">完整改正文章預覽與匯出提交</h2>
+              <p class="card-sub">系統已自動將你的 PDE 各部分合為完整文章，可切換色標檢視結構。</p>
+            </div>
+            <label class="pill" style="cursor:pointer;">
+              <input id="toggleColorTags" type="checkbox" checked onchange="renderPreview()" style="accent-color:var(--primary);" />
+              顯示 PDE 結構色標與概念詞
+            </label>
+          </div>
+
+          <div id="previewLegend" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <span class="pde-tag badge-p">P 主題句</span>
+            <span class="pde-tag badge-d">D 引用資料</span>
+            <span class="pde-tag badge-e">E 闡述</span>
+            <span class="pde-tag badge-c">讓步</span>
+            <span class="pde-tag" style="border:1px solid var(--border); background:var(--surface-soft);"><span class="concept-mark">底線加粗</span>＝核心概念詞</span>
+          </div>
+
+          <div id="essayPreviewBox" class="essay-preview"></div>
+
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="stat-tile">
+              <div class="stat-label">改正總字數</div>
+              <div id="statWords" class="stat-value">0 字</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">PDE 結構達標</div>
+              <div id="statChecks" class="stat-value">0 / 6</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">已用高分概念詞</div>
+              <div id="statConcepts" class="stat-value">0 個</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">選定立場</div>
+              <div id="statStance" class="stat-value" style="font-size:16px;">同意</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid var(--border-soft);">
+            <button type="button" class="btn btn-primary" onclick="copyAssembledEssay()">📋 複製純文字文章（提交功課）</button>
+            <button type="button" class="btn" onclick="downloadEssayTxt()">💾 下載 .txt 改正檔</button>
+            <button type="button" class="btn" onclick="printPersonalReport()">🖨️ 列印／另存個人改正報告（A4 PDF）</button>
+          </div>
+          <div id="exportToast" class="toast hidden"></div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" onclick="goStep(3)">← 返回繼續修改</button>
+          <a href="./worksheet.html" class="btn">📄 開啟 A4 紙本工作紙（空白／教師版）</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Printable A4 Personal Report -->
+  <section id="printReportSheet" class="print-only" style="font-size:13px; line-height:1.8;">
+    <div style="border-bottom:2px solid #111827; padding-bottom:10px; margin-bottom:14px;">
+      <div style="font-size:11px; color:#475569;">香港中學文憑試（DSE）公民與社會發展科｜8分立場題 PDE 電子改正報告</div>
+      <h1 style="font-size:20px; font-weight:800; margin:4px 0 8px;">「低碳出行是不容易的」立場評論題改正</h1>
+      <div id="printMetaLine" style="font-size:12px; color:#1f2937;"></div>
+    </div>
+    <div id="printDiagnosisBlock" style="border:1px solid #94a3b8; border-radius:6px; padding:10px 12px; font-size:12px; margin-bottom:14px;"></div>
+    <div id="printEssayBlock" style="font-size:13.5px; line-height:1.95; margin-bottom:16px;"></div>
+    <div id="printStatsBlock" style="border-top:1px solid #94a3b8; padding-top:10px; font-size:12px; color:#334155;"></div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = 'csd_low_carbon_pde_public_v1';
+
+    const KEYWORD_TIPS = {
+      hk: '<strong>【現時香港情況】</strong> 切忌空泛談論全球環保！必須緊扣香港獨特處境，例如：高密度城市規劃、市區路面狹窄、港鐵與專營巴士網絡、電動車「一換一」與公共充電樁比例、公共交通費用補貼計劃及港人高壓快節奏生活。',
+      lowcarbon: '<strong>【低碳出行】</strong> 指日常交通中減少碳排放的行為，包括乘搭集體公共交通工具（港鐵、電車、電動巴士）、步行、踏單車或駕駛電動車（EV）。在首段簡單界定有助展現概念掌握。',
+      hard: '<strong>【不容易（可行性／障礙）】</strong> 這是全題核心判斷焦點！每一段 E（闡述）都必須清晰扣緊「客觀環境限制（安全、配套、規劃）」或「主觀成本與誘因（時間成本、金錢成本、舒適度、經濟補貼）」，說明為何實踐困難或其實不難。',
+      data: '<strong>【參考資料及就你所知】</strong> 評分大忌：若完全不引用題目「參考資料」，最高分級往往會被大幅封頂！務必在每段的 D（引用資料）中先援引資料數據／事例，再以香港現況例子補充。'
+    };
+
+    const DIAGNOSIS_ITEMS = [
+      { id: 'd1', label: '首段未有清晰表明「同意」或「不同意」立場', tip: '改正時先在首段第一句直接寫明「我同意／不同意……」，立場貫徹全文。' },
+      { id: 'd2', label: '沒有引用試卷「參考資料」，只靠個人常識作答', tip: '把試卷資料重點記在左側備忘欄，確保每段 D 欄都有「根據資料顯示……」的具體援引。' },
+      { id: 'd3', label: '只堆砌例子或抄寫資料，缺乏邏輯闡述（缺 E）', tip: '寫完 D（資料與例子）後，多問一句「為什麼這會增加成本／提升誘因？」，在 E 欄寫清因果推論。' },
+      { id: 'd4', label: '論述口語化，缺乏公民科高分概念詞', tip: '在寫作區點擊右側「高分概念詞庫」，至少自然融入 4–6 個核心概念詞。' },
+      { id: 'd5', label: '欠缺「駁論」段，只單方面陳述己方意見', tip: '8分題衝擊 7–8 分的關鍵在第四段：先用「有人或會認為…」讓步，再用「然而…」以 PDE 結構反駁對方局限。' },
+      { id: 'd6', label: '論點角度單一或重疊，缺乏多角度思考', tip: '正論一與正論二請選取不同層面（例如：一段談城市規劃／交通基建，一段談經濟成本／政策誘因或生活節奏）。' }
+    ];
+
+    const CONCEPT_GROUPS = [
+      { name: '環境層面', words: ['碳排放', '碳中和', '可持續發展', '綠色生活', '生態足跡'] },
+      { name: '基建與規劃', words: ['城市規劃', '人車爭路', '單車友善政策', '充電配套', '公共交通網絡'] },
+      { name: '經濟與個人', words: ['機會成本', '時間成本', '金錢成本', '生活節奏', '消費習慣', '經濟誘因'] }
+    ];
+    const ALL_CONCEPTS = CONCEPT_GROUPS.flatMap(g => g.words);
+
+    const ARGUMENT_BANK = {
+      agree: {
+        points: [
+          {
+            title: '1. 城市規劃與基建配套不足',
+            p: '香港城市規劃以汽車為本，缺乏完善的步行及單車網絡，限制了市民的綠色出行選擇。',
+            d: '【引用參考資料】＋ 香港市區（如中環、旺角）人多車多、路面狹窄，缺乏連貫單車徑；部分舊區欠缺有蓋行人通道或無障礙設施。',
+            e: '市民踏單車通勤需面對「人車爭路」的安全風險；加上香港夏季炎熱多雨，步行環境欠佳，降低了放棄私家車或的士的意願，故客觀環境限制令低碳出行難以普及。'
+          },
+          {
+            title: '2. 電動車配套與經濟門檻高',
+            p: '轉用新能源交通工具（如電動車）的初始經濟門檻高昂，加上充電配套追不上需求，阻礙低碳轉型。',
+            d: '【引用參考資料】＋ 即使政府推行「一換一」計劃，電動車售價仍偏高；公共充電樁數量供不應求，常現「爭充電位」現象，舊屋苑亦難安裝充電器。',
+            e: '購置電動車涉及沉重的金錢成本；加上屋苑安裝受業主立案法團及電力負荷限制，車主須額外耗時尋找公共充電站（增加時間成本），配套失衡令車主卻步。'
+          },
+          {
+            title: '3. 生活節奏急促與機會成本高',
+            p: '香港人工作時間長、生活節奏急促，對點對點交通效率要求極高，令低碳出行的機會成本偏高。',
+            d: '【引用參考資料】＋ 跨區上班普遍（如新界往港島），若以步行轉乘多種公共交通需時甚長；深夜時段部分地區公共交通班次疏落。',
+            e: '在高壓工作環境下，市民傾向選擇最省時舒適的出行方式（如的士或私家車）以減省時間與精力上的機會成本。當低碳出行意味犧牲休息時間與便利性時，市民難以持之以恆。'
+          }
+        ],
+        rebuttal: {
+          title: '駁論思路（回應「香港公共交通發達」）',
+          c: '有人或會認為，香港公共交通網絡極度發達，市民日常乘搭港鐵已屬低碳出行。',
+          p: '然而，這種說法僅限於鐵路沿線地區及一般通勤情境，忽略了公共交通未能覆蓋多元出行需求的局限。',
+          d: '【引用參考資料】＋ 居住在偏遠地區的居民仍面對接駁不便，加上市民運送重物、接載長幼或深夜出行需要，近年私家車數量仍維持高位。',
+          e: '可見集體運輸未能完全取代私家車的點對點彈性，而在單車及電動車配套不足下，要全面實踐低碳出行仍面對重重障礙。'
+        }
+      },
+      disagree: {
+        points: [
+          {
+            title: '1. 公共交通網絡極度發達',
+            p: '香港擁有全球頂尖的公共交通網絡，覆蓋率高且班次頻密，令市民日常實踐低碳出行的門檻極低。',
+            d: '【引用參考資料】＋ 港鐵網絡覆蓋全港十八區，配合專營巴士、小巴及港島零排放電車，超過八至九成市民日常使用公共交通工具。',
+            e: '由於集體運輸系統四通八達，市民無需刻意改變生活習慣或購買昂貴設備，只需如常乘搭港鐵、電車或巴士，便已實踐極低人均碳排放的出行模式，故實踐相當容易。'
+          },
+          {
+            title: '2. 政府政策推動與經濟誘因充足',
+            p: '政府透過財政補貼及交通優惠提供顯著經濟誘因，有效降低市民實踐低碳出行的金錢成本。',
+            d: '【引用參考資料】＋ 政府推出「公共交通費用補貼計劃」、長者及合資格殘疾人士「2元乘車優惠」，並投放資源引入電動巴士及渡輪。',
+            e: '相比駕駛私家車需承擔高昂油費、隧道費及停車場費，在政府補貼下乘搭公共交通工具划算得多。在清晰的經濟誘因驅動下，市民更有動力選擇低碳出行。'
+          },
+          {
+            title: '3. 環保意識提升與社區支援',
+            p: '社會環保意識日漸提高，加上新發展區加強綠色基建，為市民日常實踐低碳生活提供有利條件。',
+            d: '【引用參考資料】＋ 近年越來越多市民響應「無車日」及使用共享單車；新界單車徑網絡、將軍澳及啟德等新發展區設有完善單車徑與海濱長廊。',
+            e: '綠色生活已成為健康時尚的社會風氣，配合新市鎮寬敞的步行與單車空間，市民在短途接駁及休閒出行時能輕鬆實踐零碳出行，故在香港並不困難。'
+          }
+        ],
+        rebuttal: {
+          title: '駁論思路（回應「市區單車徑不足／充電位短缺」）',
+          c: '有人或會指出，香港市區單車徑不足且電動車充電配套緊張，令市民難以實踐低碳出行。',
+          p: '然而，這種觀點忽略了香港地少人多的城市特性——本地低碳出行的核心在於「善用高效集體運輸系統」，而非要求人人踏單車或購買電動車。',
+          d: '【引用參考資料】＋ 現時絕大多數香港市民早已透過高密度的港鐵、電車及巴士系統完成日常跨區通勤，人均交通碳排放遠低於以私家車為主的發達城市。',
+          e: '因此，單車徑或私家車充電位的局部不足，並不妨礙大部分港人以極低門檻實踐低碳出行。'
+        }
+      }
+    };
+
+    const SAMPLE_ESSAYS = {
+      agree: {
+        intro: '我同意「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。低碳出行是指在日常交通中透過步行、踏單車、乘搭公共交通或駕駛電動車以減少碳排放。雖然香港擁有成熟的鐵路系統，但受制於城市規劃、充電配套及急促的生活節奏，市民要全面實踐低碳出行仍面對不少障礙。',
+        a1_p: '首先，從城市規劃與基建配套而言，香港市區道路設計以汽車為本，缺乏完善的步行及單車友善政策，大大限制了市民選擇綠色出行的空間。',
+        a1_d: '根據參考資料顯示，香港市區道路擠迫且缺乏專用單車網絡；此外，就現時香港情況所見，旺角、中環等核心區路面狹窄且人多車多，不僅欠缺連貫單車徑，部分舊區的有蓋行人通道亦見不足。',
+        a1_e: '由於市區缺乏安全分隔的單車徑，市民若選擇踏單車通勤需承受「人車爭路」的嚴重安全風險；加上香港夏季炎熱多雨，欠佳的步行環境令市民出行倍感不適，削弱了他們放棄私家車或的士的意願。由此可見，客觀規劃限制令低碳出行難以普及，在香港實踐並不容易。',
+        a2_p: '其次，從經濟門檻與生活節奏而言，轉用電動車的充電配套不足以及高昂的機會成本，亦阻礙市民持之以恆地實踐低碳出行。',
+        a2_d: '參考資料指出，電動車普及速度遠高於公共充電設施增長；同時，現時香港即使推行「一換一」計劃，電動車車價依然高昂，公共充電樁常現「爭位」現象，而跨區工作市民在深夜時段亦面對部分公共交通班次疏落的問題。',
+        a2_e: '對有駕駛需要的家庭而言，購置電動車涉及沉重的金錢成本，而屋苑受業主立案法團或電力負荷限制難以安裝充電器，車主需額外耗時尋找公共充電位，大幅增加時間成本。加上港人生活節奏急促，若低碳轉乘意味犧牲寶貴休息時間，高昂的機會成本自然令市民卻步。因此，現時實踐低碳出行絕不容易。',
+        reb_c: '有人或會認為，香港公共交通網絡極度發達，港鐵覆蓋十八區且有政府交通補貼，市民日常已能輕鬆實踐低碳出行。',
+        reb_p: '然而，這種說法僅適用於鐵路沿線地區及一般日常通勤，忽略了公共交通在偏遠覆蓋與點對點彈性上的局限。',
+        reb_d: '根據參考資料及香港現況，偏遠地區居民仍面對接駁耗時的問題，加上市民在運送重物、接載長幼或深夜跨區時對點對點交通需求殷切，本港私家車數量依然高企。',
+        reb_e: '當集體運輸無法全面滿足多元出行需要，而替代的單車與電動車配套又存在明顯瓶頸時，社會整體便難以實現普及的低碳轉型。綜上所述，我同意就現時香港情況，人們實踐低碳出行是不容易的。'
+      },
+      disagree: {
+        intro: '我不同意「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。低碳出行指在日常交通中採取減少碳排放的方式。憑藉香港極為發達的公共交通網絡、政府的經濟誘因以及日益完善的社區綠色基建，大部分市民在日常生活中實踐低碳出行其實並不困難。',
+        a1_p: '首先，從交通基建層面而言，香港擁有全球頂尖的公共交通網絡，覆蓋廣泛且班次頻密，令市民日常實踐低碳出行的門檻極低。',
+        a1_d: '根據參考資料顯示，本港公共交通使用率高企；此外，就現時香港情況所見，港鐵網絡已覆蓋全港十八區，配合專營巴士、小巴及港島區零排放電車，超過八至九成市民日常均以公共交通工具代步。',
+        a1_e: '由於集體運輸系統四通八達且準時可靠，市民無須刻意改變生活習慣或花費巨資購買新能源車輛，只需在日常通勤中乘搭港鐵、巴士或電車，便已大幅降低個人生態足跡與人均碳排放。極高的便利性說明，在香港實踐低碳出行其實相當容易。',
+        a2_p: '其次，從政府政策與經濟誘因而言，特區政府透過多項財政補貼與綠色交通措施，有效減低市民實踐低碳出行的金錢成本。',
+        a2_d: '參考資料指出，政府積極推動綠色運輸及乘車優惠；同時，現時香港實施「公共交通費用補貼計劃」及長者與合資格殘疾人士「2元乘車優惠」，並資助專營巴士公司及渡輪引入電動巴士與電動渡輪，推動碳中和與可持續發展。',
+        a2_e: '相比駕駛私家車須承擔高昂的油費、隧道費、保險費及泊車費，在政府補貼下乘搭公共交通工具顯然划算得多。在清晰的經濟誘因驅動下，市民自然更有動力維持低碳的消費習慣與出行模式，可見在香港實踐低碳出行並不難。',
+        reb_c: '有人或會指出，香港市區路面狹窄且單車徑不足，加上電動車公共充電配套緊張，令市民實踐低碳出行面對不少障礙。',
+        reb_p: '然而，這種觀點忽略了香港地少人多的城市特色——香港實踐低碳出行的核心在於「善用高效集體運輸系統」，而非要求人人踏單車或購買電動車。',
+        reb_d: '根據資料及香港現況，絕大多數市民早已透過高密度的鐵路與巴士系統完成跨區出行，加上將軍澳、啟德及新界單車徑網絡不斷擴展，短途零碳接駁亦愈趨便利。',
+        reb_e: '因此，市區單車徑或私家車充電位的局部不足，只影響少數特定群體，並不妨礙大部分港人以極低門檻做到綠色生活。綜上所述，我不同意現時在香港實踐低碳出行是不容易的。'
+      }
+    };
+
+    let state = {
+      step: 1,
+      stance: 'agree',
+      bankStance: 'agree',
+      studentName: '',
+      studentClass: '',
+      studentNo: '',
+      origScore: '',
+      sourceNotes: '',
+      diagnosis: [],
+      selectedHint1: 0,
+      selectedHint2: 1,
+      fields: {
+        intro: '',
+        a1_p: '', a1_d: '', a1_e: '',
+        a2_p: '', a2_d: '', a2_e: '',
+        reb_c: '', reb_p: '', reb_d: '', reb_e: ''
+      }
+    };
+
+    let activeTextareaId = 'f_a1_p';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed, fields: { ...state.fields, ...(parsed.fields || {}) } };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById('saveIndicator').textContent = '已自動儲存於本裝置';
+      } catch (e) {}
+    }
+
+    function goStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll('.step-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`step-${stepNum}`).classList.remove('hidden');
+
+      document.querySelectorAll('.step-tab').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.step) === stepNum);
+      });
+
+      if (stepNum === 2) renderArgumentBank();
+      if (stepNum === 3) {
+        updateWritingHints();
+        syncSidebarSource();
+      }
+      if (stepNum === 4) renderPreview();
+
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showKeywordTip(key) {
+      document.getElementById('keywordTipBox').innerHTML = KEYWORD_TIPS[key];
+    }
+
+    function renderDiagnosis() {
+      document.getElementById('diagnosisList').innerHTML = DIAGNOSIS_ITEMS.map(item => {
+        const checked = state.diagnosis.includes(item.id) ? 'checked' : '';
+        return `
+          <label class="diag-item">
+            <input type="checkbox" ${checked} onchange="toggleDiagnosis('${item.id}')" />
+            <span>${item.label}</span>
+          </label>
+        `;
+      }).join('');
+      updateDiagnosisAdvice();
+    }
+
+    function toggleDiagnosis(id) {
+      state.diagnosis = state.diagnosis.includes(id)
+        ? state.diagnosis.filter(x => x !== id)
+        : [...state.diagnosis, id];
+      updateDiagnosisAdvice();
+      saveState();
+    }
+
+    function updateDiagnosisAdvice() {
+      const box = document.getElementById('diagnosisAdvice');
+      if (state.diagnosis.length === 0) {
+        box.innerHTML = '請勾選你在原卷出現的問題，系統會顯示針對性改正處方。';
+        return;
+      }
+      const list = DIAGNOSIS_ITEMS.filter(i => state.diagnosis.includes(i.id))
+        .map(i => `<li style="margin:4px 0;">${i.tip}</li>`).join('');
+      box.innerHTML = `<strong style="color:var(--text);">你的專屬改正重點（共 ${state.diagnosis.length} 項）：</strong><ul style="margin:6px 0 0; padding-left:18px; color:var(--text);">${list}</ul>`;
+    }
+
+    function setDemoFilter(mode) {
+      ['all', 'p', 'd', 'e'].forEach(k => {
+        const btn = document.getElementById(`demoBtn-${k}`);
+        btn.style.boxShadow = k === mode ? '0 0 0 2px var(--primary)' : 'none';
+      });
+      document.getElementById('demoPartP').style.opacity = (mode === 'all' || mode === 'p') ? '1' : '0.22';
+      document.getElementById('demoPartD').style.opacity = (mode === 'all' || mode === 'd') ? '1' : '0.22';
+      document.getElementById('demoPartE').style.opacity = (mode === 'all' || mode === 'e') ? '1' : '0.22';
+    }
+
+    function setBankStance(s) {
+      state.bankStance = s;
+      renderArgumentBank();
+      saveState();
+    }
+
+    function renderArgumentBank() {
+      const s = state.bankStance;
+      document.getElementById('bankTabAgree').classList.toggle('active', s === 'agree');
+      document.getElementById('bankTabDisagree').classList.toggle('active', s === 'disagree');
+
+      const data = ARGUMENT_BANK[s];
+      const pointHtml = data.points.map((pt, idx) => `
+        <div class="arg-card">
+          <div>
+            <h4>${pt.title}</h4>
+            <div class="arg-line"><span class="pde-tag badge-p" style="margin-right:5px;">P</span>${pt.p}</div>
+            <div class="arg-line"><span class="pde-tag badge-d" style="margin-right:5px;">D</span>${pt.d}</div>
+            <div class="arg-line"><span class="pde-tag badge-e" style="margin-right:5px;">E</span>${pt.e}</div>
+          </div>
+          <div class="arg-actions">
+            <button type="button" class="btn btn-sm" onclick="pickHintForWriting('${s}', 1, ${idx})">設為「正論一」提示</button>
+            <button type="button" class="btn btn-sm" onclick="pickHintForWriting('${s}', 2, ${idx})">設為「正論二」提示</button>
+          </div>
+        </div>
+      `).join('');
+
+      const reb = data.rebuttal;
+      const rebHtml = `
+        <div class="arg-card">
+          <div>
+            <h4>${reb.title}</h4>
+            <div class="arg-line"><span class="pde-tag badge-c" style="margin-right:5px;">讓步</span>${reb.c}</div>
+            <div class="arg-line"><span class="pde-tag badge-p" style="margin-right:5px;">P</span>${reb.p}</div>
+            <div class="arg-line"><span class="pde-tag badge-d" style="margin-right:5px;">D</span>${reb.d}</div>
+            <div class="arg-line"><span class="pde-tag badge-e" style="margin-right:5px;">E</span>${reb.e}</div>
+          </div>
+          <div class="arg-actions">
+            <button type="button" class="btn btn-sm btn-primary" onclick="setWritingStance('${s}'); goStep(3);">
+              以「${s === 'agree' ? '同意' : '不同意'}」立場開始寫作 →
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('argumentBankGrid').innerHTML = pointHtml + rebHtml;
+    }
+
+    function pickHintForWriting(stance, slot, idx) {
+      state.stance = stance;
+      if (slot === 1) state.selectedHint1 = idx;
+      if (slot === 2) state.selectedHint2 = idx;
+      updateWritingStanceButtons();
+      goStep(3);
+      document.getElementById(slot === 1 ? 'hintBox1' : 'hintBox2').classList.remove('hidden');
+    }
+
+    function setWritingStance(s) {
+      state.stance = s;
+      updateWritingStanceButtons();
+      updateWritingHints();
+      onStateChange();
+    }
+
+    function updateWritingStanceButtons() {
+      document.getElementById('stanceBtnAgree').classList.toggle('active', state.stance === 'agree');
+      document.getElementById('stanceBtnDisagree').classList.toggle('active', state.stance === 'disagree');
+    }
+
+    function updateWritingHints() {
+      const bank = ARGUMENT_BANK[state.stance];
+      const h1 = bank.points[state.selectedHint1] || bank.points[0];
+      const h2 = bank.points[state.selectedHint2] || bank.points[1];
+      const reb = bank.rebuttal;
+
+      document.getElementById('hintBox1').innerHTML = `
+        <strong>參考論點提示（${h1.title}）：</strong><br/>
+        <strong>P：</strong>${h1.p}<br/>
+        <strong>D：</strong>${h1.d}<br/>
+        <strong>E：</strong>${h1.e}
+      `;
+      document.getElementById('hintBox2').innerHTML = `
+        <strong>參考論點提示（${h2.title}）：</strong><br/>
+        <strong>P：</strong>${h2.p}<br/>
+        <strong>D：</strong>${h2.d}<br/>
+        <strong>E：</strong>${h2.e}
+      `;
+      document.getElementById('hintBoxReb').innerHTML = `
+        <strong>參考駁論提示（${reb.title}）：</strong><br/>
+        <strong>讓步：</strong>${reb.c}<br/>
+        <strong>P：</strong>${reb.p}<br/>
+        <strong>D：</strong>${reb.d}<br/>
+        <strong>E：</strong>${reb.e}
+      `;
+    }
+
+    function toggleHintBox(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function setActiveField(el) {
+      activeTextareaId = el.id;
+    }
+
+    function insertScaffold(fieldId, text) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      el.focus();
+      activeTextareaId = fieldId;
+      if (!el.value.trim()) {
+        el.value = text;
+      } else {
+        const start = el.selectionStart ?? el.value.length;
+        const end = el.selectionEnd ?? el.value.length;
+        el.value = el.value.slice(0, start) + text + el.value.slice(end);
+        el.selectionStart = el.selectionEnd = start + text.length;
+      }
+      onStateChange();
+    }
+
+    function applyIntroScaffold() {
+      document.getElementById('f_intro').value = state.stance === 'agree'
+        ? '我同意「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。低碳出行指在日常交通中減少碳排放，然而受限於香港的城市規劃、配套設施及生活節奏，市民實踐並不容易。'
+        : '我不同意「就現時香港情況，人們實踐低碳出行是不容易的」這個說法。低碳出行指在日常交通中減少碳排放，憑藉香港發達的公共交通網絡及政府政策誘因，市民日常實踐其實並不困難。';
+      onStateChange();
+    }
+
+    function insertConcept(word) {
+      const el = document.getElementById(activeTextareaId) || document.getElementById('f_a1_p');
+      if (!el) return;
+      el.focus();
+      const start = el.selectionStart ?? el.value.length;
+      const end = el.selectionEnd ?? el.value.length;
+      el.value = el.value.slice(0, start) + word + el.value.slice(end);
+      el.selectionStart = el.selectionEnd = start + word.length;
+      onStateChange();
+    }
+
+    function loadSampleEssay() {
+      const sample = SAMPLE_ESSAYS[state.stance];
+      Object.keys(sample).forEach(k => {
+        const el = document.getElementById(`f_${k}`);
+        if (el) el.value = sample[k];
+      });
+      onStateChange();
+    }
+
+    function clearWriting() {
+      if (!confirm('確定要清空目前所寫的所有段落內容嗎？')) return;
+      Object.keys(state.fields).forEach(k => {
+        const el = document.getElementById(`f_${k}`);
+        if (el) el.value = '';
+      });
+      onStateChange();
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('studentName').value = state.studentName || '';
+      document.getElementById('studentClass').value = state.studentClass || '';
+      document.getElementById('studentNo').value = state.studentNo || '';
+      document.getElementById('origScore').value = state.origScore || '';
+      document.getElementById('sourceNotes').value = state.sourceNotes || '';
+      Object.keys(state.fields).forEach(k => {
+        const el = document.getElementById(`f_${k}`);
+        if (el) el.value = state.fields[k] || '';
+      });
+    }
+
+    function syncSidebarSource() {
+      const notes = (state.sourceNotes || '').trim();
+      const card = document.getElementById('sidebarSourceCard');
+      if (notes) {
+        card.classList.remove('hidden');
+        document.getElementById('sidebarSourceText').textContent = notes;
+      } else {
+        card.classList.add('hidden');
+      }
+    }
+
+    function readFieldsToState() {
+      state.studentName = document.getElementById('studentName').value;
+      state.studentClass = document.getElementById('studentClass').value;
+      state.studentNo = document.getElementById('studentNo').value;
+      state.origScore = document.getElementById('origScore').value;
+      state.sourceNotes = document.getElementById('sourceNotes').value;
+      Object.keys(state.fields).forEach(k => {
+        const el = document.getElementById(`f_${k}`);
+        if (el) state.fields[k] = el.value;
+      });
+    }
+
+    function getFullText() {
+      const f = state.fields;
+      const p1 = f.intro.trim();
+      const p2 = [f.a1_p, f.a1_d, f.a1_e].map(s => s.trim()).filter(Boolean).join('');
+      const p3 = [f.a2_p, f.a2_d, f.a2_e].map(s => s.trim()).filter(Boolean).join('');
+      const p4 = [f.reb_c, f.reb_p, f.reb_d, f.reb_e].map(s => s.trim()).filter(Boolean).join('');
+      return [p1, p2, p3, p4].filter(Boolean).join('\n\n');
+    }
+
+    function evaluateProgress() {
+      const f = state.fields;
+      const fullText = getFullText();
+      const words = fullText.replace(/\s+/g, '').length;
+      const usedConcepts = ALL_CONCEPTS.filter(w => fullText.includes(w));
+
+      const checks = [
+        { label: '首段已明確表態（同意／不同意）', ok: /同意|不同意/.test(f.intro) },
+        { label: '正論一完整包含 P＋D＋E', ok: f.a1_p.trim().length >= 8 && f.a1_d.trim().length >= 10 && f.a1_e.trim().length >= 15 },
+        { label: '正論二完整包含 P＋D＋E', ok: f.a2_p.trim().length >= 8 && f.a2_d.trim().length >= 10 && f.a2_e.trim().length >= 15 },
+        { label: '包含駁論（讓步＋轉折詞＋PDE反駁）', ok: f.reb_c.trim().length >= 6 && f.reb_p.trim().length >= 8 && /然而|但是|不過|可是|惟/.test(f.reb_p + f.reb_e) && f.reb_e.trim().length >= 10 },
+        { label: '於 D 欄具體引用「參考資料」', ok: /資料|數據|顯示|指出|反映|表格|報道/.test(f.a1_d + f.a2_d + f.reb_d) },
+        { label: `運用 ≥4 個高分概念詞（現用 ${usedConcepts.length} 個）`, ok: usedConcepts.length >= 4 }
+      ];
+
+      return { checks, passed: checks.filter(c => c.ok).length, total: checks.length, words, usedConcepts };
+    }
+
+    function renderConceptChips(usedConcepts) {
+      document.getElementById('conceptCountBadge').textContent = `已用 ${usedConcepts.length} 個`;
+      document.getElementById('conceptChipsContainer').innerHTML = CONCEPT_GROUPS.map(group => `
+        <div class="chip-group-title">${group.name}</div>
+        <div class="chip-wrap">
+          ${group.words.map(word => {
+            const used = usedConcepts.includes(word);
+            return `<button type="button" class="chip ${used ? 'used' : ''}" onclick="insertConcept('${word}')">${used ? '✓ ' : '＋'}${word}</button>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function updateLiveMetrics() {
+      const { checks, passed, total, words, usedConcepts } = evaluateProgress();
+      document.getElementById('headerProgressBadge').textContent = `達標 ${passed}/${total}`;
+      document.getElementById('headerWordBadge').textContent = `${words} 字`;
+      document.getElementById('liveScoreText').textContent = `${passed} / ${total} 項`;
+      document.getElementById('liveProgressBar').style.width = `${Math.round((passed / total) * 100)}%`;
+      document.getElementById('sidebarWordCount').textContent = `目前 ${words} 字`;
+
+      document.getElementById('liveChecklist').innerHTML = checks.map(c => `
+        <li>
+          <span class="${c.ok ? 'check-ok' : 'check-todo'}">${c.ok ? '✓' : '○'}</span>
+          <span style="color:${c.ok ? 'var(--text)' : 'var(--muted)'}; font-weight:${c.ok ? '600' : '400'};">${c.label}</span>
+        </li>
+      `).join('');
+
+      renderConceptChips(usedConcepts);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightConcepts(html) {
+      let out = html;
+      ALL_CONCEPTS.forEach(w => {
+        out = out.split(w).join(`<span class="concept-mark">${w}</span>`);
+      });
+      return out;
+    }
+
+    function formatPart(text, tag, cls, showTags) {
+      const clean = text.trim();
+      if (!clean) return '';
+      const safe = showTags ? highlightConcepts(escapeHtml(clean)) : escapeHtml(clean);
+      if (!showTags) return safe;
+      return `<span class="${cls}"><strong style="font-size:12px; margin-right:3px;">[${tag}]</strong>${safe}</span>`;
+    }
+
+    function renderPreview() {
+      const f = state.fields;
+      const showTags = document.getElementById('toggleColorTags').checked;
+      document.getElementById('previewLegend').style.display = showTags ? 'flex' : 'none';
+
+      const p1 = f.intro.trim() ? `<p>${showTags ? highlightConcepts(escapeHtml(f.intro.trim())) : escapeHtml(f.intro.trim())}</p>` : '';
+      const p2s = [formatPart(f.a1_p, 'P', 'hl-p', showTags), formatPart(f.a1_d, 'D', 'hl-d', showTags), formatPart(f.a1_e, 'E', 'hl-e', showTags)].filter(Boolean).join(' ');
+      const p3s = [formatPart(f.a2_p, 'P', 'hl-p', showTags), formatPart(f.a2_d, 'D', 'hl-d', showTags), formatPart(f.a2_e, 'E', 'hl-e', showTags)].filter(Boolean).join(' ');
+      const p4s = [formatPart(f.reb_c, '讓步', 'hl-c', showTags), formatPart(f.reb_p, 'P反駁', 'hl-p', showTags), formatPart(f.reb_d, 'D', 'hl-d', showTags), formatPart(f.reb_e, 'E', 'hl-e', showTags)].filter(Boolean).join(' ');
+
+      const html = [p1, p2s ? `<p>${p2s}</p>` : '', p3s ? `<p>${p3s}</p>` : '', p4s ? `<p>${p4s}</p>` : ''].filter(Boolean).join('');
+      document.getElementById('essayPreviewBox').innerHTML = html ||
+        '<p style="color:var(--muted);">尚未填寫改正內容。請先返回「3. PDE 線上改正寫作」填寫，或點擊「載入滿分 PDE 示範參考」試看。</p>';
+
+      const { passed, total, words, usedConcepts } = evaluateProgress();
+      document.getElementById('statWords').textContent = `${words} 字`;
+      document.getElementById('statChecks').textContent = `${passed} / ${total}`;
+      document.getElementById('statConcepts').textContent = `${usedConcepts.length} 個`;
+      document.getElementById('statStance').textContent = state.stance === 'agree' ? '同意（不容易）' : '不同意（並不難）';
+    }
+
+    function showExportToast(msg) {
+      const el = document.getElementById('exportToast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function buildPlainReportText() {
+      const { passed, total, words, usedConcepts } = evaluateProgress();
+      const diagLabels = DIAGNOSIS_ITEMS.filter(i => state.diagnosis.includes(i.id)).map(i => i.label);
+      return [
+        '【公民與社會發展科・8分立場題 PDE 改正】',
+        `姓名：${state.studentName || '未填寫'}　班別：${state.studentClass || '未填寫'}　學號：${state.studentNo || '未填寫'}　原試卷得分：${state.origScore !== '' ? state.origScore + '/8' : '未填寫'}`,
+        '題目：「就現時香港情況，人們實踐低碳出行是不容易的。」你是否同意這個說法？參考資料及就你所知，解釋你的答案。（8分）',
+        `改正立場：${state.stance === 'agree' ? '同意（不容易）' : '不同意（並不難）'}`,
+        diagLabels.length ? `原卷失分檢討：${diagLabels.join('；')}` : '',
+        '',
+        '【改正文章】',
+        getFullText() || '（尚未填寫內容）',
+        '',
+        `【自評統計】字數：${words} 字｜PDE 檢核達標：${passed}/${total}｜已用概念詞（${usedConcepts.length}個）：${usedConcepts.join('、') || '無'}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyAssembledEssay() {
+      const text = buildPlainReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showExportToast('已複製完整改正文章與學生資料，可直接貼上至 Google Classroom / Teams / eClass 提交！');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showExportToast('已複製完整改正文章，可直接貼上提交！');
+      } catch (e) {
+        showExportToast('請點擊「下載 .txt 改正檔」保存你的改正內容。');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadEssayTxt() {
+      const text = buildPlainReportText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const cls = (state.studentClass || '班別').replace(/\s+/g, '');
+      const name = (state.studentName || '學生').replace(/\s+/g, '');
+      a.href = url;
+      a.download = `${cls}_${name}_低碳出行PDE改正.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showExportToast(`已下載 ${a.download}！`);
+    }
+
+    function printPersonalReport() {
+      const { passed, total, words, usedConcepts } = evaluateProgress();
+      const diagLabels = DIAGNOSIS_ITEMS.filter(i => state.diagnosis.includes(i.id)).map(i => i.label);
+
+      document.getElementById('printMetaLine').textContent =
+        `姓名：${state.studentName || '________'}　｜　班別：${state.studentClass || '______'}　｜　學號：${state.studentNo || '____'}　｜　原得分：${state.origScore !== '' ? state.origScore + '/8' : '___/8'}　｜　立場：${state.stance === 'agree' ? '同意（不容易）' : '不同意（並不難）'}`;
+
+      document.getElementById('printDiagnosisBlock').innerHTML =
+        `<strong>失分反思與改正焦點：</strong>${diagLabels.length ? diagLabels.join('；') : '（未勾選）'}`;
+
+      const paragraphs = getFullText().split('\n\n').filter(Boolean);
+      document.getElementById('printEssayBlock').innerHTML = paragraphs.length
+        ? paragraphs.map(p => `<p style="margin:0 0 10px; text-indent:2em;">${escapeHtml(p)}</p>`).join('')
+        : '<p style="color:#64748b;">（尚未填寫改正文章內容）</p>';
+
+      document.getElementById('printStatsBlock').innerHTML =
+        `字數：${words} 字　｜　PDE 結構自評達標：${passed}/${total}　｜　已用高分概念詞（${usedConcepts.length}個）：${usedConcepts.join('、') || '無'}`;
+
+      window.print();
+    }
+
+    function onStateChange() {
+      readFieldsToState();
+      updateLiveMetrics();
+      syncSidebarSource();
+      saveState();
+    }
+
+    loadState();
+    syncInputsFromState();
+    renderDiagnosis();
+    updateWritingStanceButtons();
+    updateWritingHints();
+    setDemoFilter('all');
+    updateLiveMetrics();
+    syncSidebarSource();
+    goStep(state.step || 1);
+  </script>
+</body>
+</html>
